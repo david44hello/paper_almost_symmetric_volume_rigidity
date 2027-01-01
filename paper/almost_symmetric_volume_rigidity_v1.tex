@@ -1,0 +1,1360 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={The Croke--Dairbekov--Sharafutdinov (2000) Conjecture Holds for Almost Locally Symmetric Manifolds},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Jac}{Jac}
+\DeclareMathOperator{\sgn}{sgn}
+
+\title[Volume minimality and rigidity near locally symmetric spaces]{The Croke--Dairbekov--Sharafutdinov (2000) Conjecture Holds for Almost Locally Symmetric Manifolds}
+\author{Dave Goel}
+\subjclass[2020]{Primary 53C24; Secondary 53C22, 37D40, 53C23}
+\keywords{marked length spectrum, Croke--Dairbekov--Sharafutdinov conjecture, Burns--Katok conjecture, minimal filling, locally symmetric spaces, volume entropy}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25855934}{January 1, 2027, 02:10 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/RNVBX.KTJJJ}{mathpreprints.org/RNVBX.KTJJJ}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Croke, Dairbekov, and Sharafutdinov (2000) conjectured that for negatively curved metrics longer closed geodesics force larger volume, and Burns and Katok (1985) conjectured that the marked length spectrum determines a closed negatively curved manifold up to isometry. Let $N$ be a closed oriented Riemannian manifold of dimension $n\ge 3$ satisfying $-\kappa\le\sec_N\le -1$ and $|\nabla R_N|\le\varepsilon$, where $\varepsilon>0$ depends only on $n$ and $\kappa$. We prove that if $M$ is any closed oriented Riemannian manifold with a continuous map $f:M\to N$ of degree one such that every closed curve $c$ in $M$ is at least as long as the closed geodesic of $N$ in the free homotopy class of $f\circ c$, then $\operatorname{vol} M\ge\operatorname{vol} N$, with equality if and only if $f$ is homotopic to an isometry. No curvature assumption is placed on $M$, and $\varepsilon$ does not depend on the volume or topology of $N$. Combined with Hamenst\"adt's volume theorem (for $\kappa<4$) and D'Ambrosio's theorem that equal marked lengths force equal volumes (for general $\kappa$), this settles the Burns--Katok conjecture for all such targets $N$, providing uniform $C^3$ neighborhoods of rigid metrics around every closed negatively curved rank-one locally symmetric manifold of dimension $n\ge 3$ normalized to largest sectional curvature $-1$. The same method shows that compact domains of arbitrary size in the universal cover of $N$ are strict minimal fillings against all compact fillings (not necessarily orientable or connected), with closeness independent of the domain. Second, for every closed negatively curved rank-one locally symmetric manifold $(N_0,g_0)$ of dimension $n\ge 4$, we prove that a negatively curved metric on $N_0$ that is $C^0$-close to $g_0$ with a lower curvature bound, or any closed negatively curved manifold $N$ with $\pi_1(N)\cong\pi_1(N_0)$ having almost minimal volume entropy $h(N)^n\operatorname{vol}(N)$ and a lower curvature bound in units of $h(N)^2$, is determined by its marked length spectrum; we also show that for any closed negatively curved target the universal covers of all negatively curved competitors with the same marked length spectrum form a precompact family in the pointed equivariant Gromov--Hausdorff topology. Third, supplying the closing step for the $C^0$-close and almost-minimal-entropy rigidity theorems, we prove a scale-free direction-sphere diameter criterion without curvature pinching: two closed nonpositively curved manifolds $M,N$ of dimension $n\ge 4$ with $-\kappa\le\sec_N\le 0$ and a smooth strict contact reversal-commuting geodesic-flow conjugacy are isometric whenever each projected direction sphere has diameter less than $c_n/\sqrt{\kappa}$ (with $c_4=4.4$), without assuming Anosov flows. Finally, an appendix adapts this minimax height-centre construction using moving totally geodesic walls to give a short explicit area-nonincreasing (and in higher dimensions volume-nonincreasing) map proving Otal and Croke's (1990) theorem for surfaces and hyperbolic rigidity in all dimensions without entropy. Both the Burns--Katok conjecture for $n\ge 4$ and the Croke--Dairbekov--Sharafutdinov conjecture for $n\ge 3$ remain open in general.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/RNVBX.KTJJJ}{mathpreprints.org/RNVBX.KTJJJ} and \href{https://github.com/david44hello/paper_almost_symmetric_volume_rigidity/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2027-01-01, 02:10 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25855934}{doi:10.5281/zenodo.25855934} (latest \href{https://doi.org/10.5281/zenodo.25855933}{25855933}) \textperiodcentered{} \href{https://github.com/david44hello/paper_almost_symmetric_volume_rigidity/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_almost_symmetric_volume_rigidity/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+
+All manifolds in this paper are smooth, and they are connected unless stated otherwise. For a closed curve $c$ in a closed negatively curved Riemannian manifold $N$, let $\ell_N(c)$ denote the length of the unique closed geodesic in its free homotopy class, with $\ell_N(c)=0$ if $c$ is contractible. The \emph{marked length spectrum} of $N$ assigns to each free homotopy class the length of its closed geodesic. We say that a closed negatively curved Riemannian manifold $N$ (or its metric) is \emph{rigid} if for every closed negatively curved manifold $M$, every isomorphism $\pi_1(M)\to\pi_1(N)$ preserving the marked length spectrum is induced by an isometry up to conjugacy.
+
+Burns and Katok \cite[Problem~3.1]{BK} (the report of the 1984 MSRI problem session) asked in 1985 whether every closed negatively curved manifold is rigid. Croke, Dairbekov, and Sharafutdinov \cite{CDS} (see Croke and Katz \cite[Conjecture~3.13, p.~15 of arXiv:math/0302248]{CK}) conjectured in 2000 that if $g_0$ and $g_1$ are negatively curved metrics with $\ell_{g_1}\ge\ell_{g_0}$ on all free homotopy classes, then $\vol(g_1)\ge\vol(g_0)$, with equality if and only if the metrics are isometric. Relatedly, Croke and Katz \cite[Conjecture~3.9, p.~14 of arXiv:math/0302248]{CK} and Burago and Ivanov \cite[Conjecture~1.5]{BI} conjectured that compact subdomains of simply connected spaces of negative curvature (more generally, simple Riemannian manifolds) are strict minimal fillings.
+
+This paper settles the volume conjecture of Croke, Dairbekov, and Sharafutdinov, the marked length spectrum conjecture of Burns and Katok, and the strict minimal filling conjecture for all almost locally symmetric manifolds in dimensions $n\ge 3$ with a uniform neighborhood size, and complements these results with non-uniform $C^0$ and almost-minimal-entropy rigidity near rank-one locally symmetric spaces ($n\ge 4$), a scale-free direction-sphere diameter rigidity theorem without curvature pinching, and an explicit moving-walls proof of surface and hyperbolic rigidity.
+
+\subsection*{Part I: Volume minimality, minimal fillings, and uniform rigidity}
+
+Here $R_N$ denotes the Riemann curvature tensor of $N$, $\nabla R_N$ its covariant derivative, and $\sec_N$ its sectional curvature. For any Riemannian manifold $Z$, we write $d_Z$ for its Riemannian distance (with distance $+\infty$ between points in different connected components when $Z$ is disconnected).
+
+\begin{theorem}\label{vol:main}
+For all $n\ge 3$ and $\kappa\ge 1$ there is $\varepsilon>0$ with the following property. Let $N$ be a closed oriented Riemannian manifold of dimension $n$ with
+\begin{equation}\label{eq:vol_1}
+      -\kappa\le\sec_N\le -1,\qquad |\nabla R_N|\le\varepsilon .
+\end{equation}
+Let $M$ be a closed oriented Riemannian manifold of dimension $n$ and $f:M\to N$ a continuous map of degree one, such that every closed curve $c$ in $M$ has at least the length $\ell_N(f\circ c)$. Then
+\[
+                          \vol M\ge\vol N ,
+\]
+and equality holds if and only if $f$ is homotopic to an isometry.
+\end{theorem}
+
+\begin{theorem}\label{vol:filling}
+For all $n\ge 3$ and $\kappa\ge 1$ there is $\varepsilon>0$ with the following property. Let $Y$ be a complete simply connected Riemannian manifold of dimension $n$ with $-\kappa\le\sec_Y\le -1$ and $|\nabla R_Y|\le\varepsilon$, and let $\Omega\subset Y$ be a compact domain with smooth boundary. Let $\Omega'$ be a compact Riemannian manifold of dimension $n$ (not necessarily orientable or connected) with $\partial \Omega'=\partial\Omega$ and $d_{\Omega'}(p,q)\ge d_Y(p,q)$ for all $p,q\in\partial\Omega$. Then $\vol \Omega'\ge\vol\Omega$, and equality holds only if there is an isometry $\Omega'\to\Omega$ that is the identity on $\partial\Omega$.
+\end{theorem}
+
+Since $d_\Omega\ge d_Y$, the domain $\Omega$ is a strict minimal filling in the sense of \cite[Definition~1.4]{BI}, settling the almost symmetric case of \cite[Conjecture~3.9]{CK} and \cite[Conjecture~1.5]{BI}. The key point is that $\varepsilon$ does not depend on $\Omega$.
+
+\begin{corollary}\label{vol:rigid}
+Let $n\ge 3$ and $\kappa\ge 1$, and let $N$ be a closed Riemannian manifold of dimension $n$ satisfying \eqref{eq:vol_1}, where $\varepsilon$ is as in Theorem~\ref{vol:main}.
+\begin{enumerate}[label={\rm(\alph*)}]
+\item Let $M$ be a closed negatively curved manifold. Every isomorphism $\pi_1(M)\to\pi_1(N)$ that preserves the lengths of the closed geodesics in corresponding free homotopy classes is induced by an isometry, up to conjugacy.
+\item Let $M$ be any closed Riemannian manifold with $\vol M\le\vol N$ and $f:M\to N$ a homotopy equivalence such that every closed curve $c$ in $M$ has at least the length $\ell_N(f\circ c)$. Then $f$ is homotopic to an isometry.
+\end{enumerate}
+\end{corollary}
+
+Part~(a) of Corollary~\ref{vol:rigid} uses volume equality from equal marked lengths. For $N$ with $-\kappa\le\sec_N\le -1$ and $\kappa<4$ (in particular near real hyperbolic space), the Anosov splitting of $N$ is of class $C^1$, so Hamenst\"adt's \cite[Theorem~A]{Ha} already yields $\vol M=\vol N$ without invoking \cite{D}; for $\kappa\ge 4$ (including targets near complex, quaternionic, or Cayley hyperbolic space), part~(a) rests on D'Ambrosio's preprint \cite[Theorem~1.3]{D}. Theorems~\ref{vol:main} and~\ref{vol:filling} and Corollary~\ref{vol:rigid}(b) do not use \cite{D}.
+
+For two metrics $g,g_0$ on a closed manifold $N_0$, let $\|g-g_0\|_{C^3}$ denote the supremum of $|\nabla^k(g-g_0)|$ for $0\le k\le 3$ computed with respect to $g_0$.
+
+\begin{corollary}\label{vol:uniform}
+For every $n\ge 3$ there is $\varepsilon>0$ such that Theorem~\ref{vol:main} and Corollary~\ref{vol:rigid} hold for $N=(N_0,g)$ whenever $(N_0,g_0)$ is a closed locally symmetric manifold of dimension $n$ and rank one with largest sectional curvature $-1$, and $\|g-g_0\|_{C^3}\le\varepsilon$.
+\end{corollary}
+
+\subsection*{Part II: $C^0$-close and almost minimal entropy rigidity, and precompactness}
+
+Let $h(N)$ denote the volume entropy of a closed negatively curved manifold $N$ (the exponential growth rate of the volume of metric balls in its universal cover). The scale-invariant product $h(N)^n\vol(N)$ satisfies $h(N)^n\vol(N)\ge h(N_0)^n\vol(N_0)$ whenever $\pi_1(N)\cong\pi_1(N_0)$ for a closed negatively curved locally symmetric manifold $N_0$ of dimension $n\ge 3$, with equality only for metrics isometric to a constant multiple of $g_0$, by Besson, Courtois, and Gallot \cite{BCG1,BCG2} and Ruan \cite{RuanC}. In dimensions $n\ge 4$, Part~II replaces the $C^3$ and uniform upper curvature hypotheses of Part~I with either $C^0$ closeness or almost minimal volume entropy (allowing $\varepsilon$ to depend on $(N_0,g_0)$ and $\kappa$, and requiring $M$ to be negatively curved).
+
+\begin{theorem}\label{ent:near}
+Let $(N_0,g_0)$ be a closed negatively curved locally symmetric manifold of dimension $n\ge 4$ and let $\kappa>0$. There is $\varepsilon>0$ such that every smooth metric $g$ on $N_0$ with
+\begin{equation}\label{eq:ent_1}
+     -\kappa\le\sec_g<0,\qquad (1-\varepsilon)g_0\le g\le(1+\varepsilon)g_0
+\end{equation}
+is rigid.
+\end{theorem}
+
+\begin{corollary}\label{ent:c2cor}
+Every closed negatively curved locally symmetric metric in dimension $n\ge 4$ has a neighbourhood in the $C^2$ topology that consists of rigid metrics.
+\end{corollary}
+
+\begin{theorem}\label{ent:entropy}
+Let $(N_0,g_0)$ and $\kappa$ be as in Theorem~\ref{ent:near}. There is $\varepsilon>0$ such that every closed negatively curved manifold $N$ with $\pi_1(N)\cong\pi_1(N_0)$ and
+\[
+   h(N)^n\vol(N)\le(1+\varepsilon)\,h(N_0)^n\vol(N_0),\qquad \sec_N\ge-\kappa\,h(N)^2
+\]
+is rigid.
+\end{theorem}
+
+In Theorem~\ref{ent:entropy}, $N$ is any closed negatively curved manifold with $\pi_1(N)\cong\pi_1(N_0)$ (it need not be assumed diffeomorphic to $N_0$). Because entropy and volume are determined by the marked length spectrum, the first condition also holds for $M$, while nothing is assumed about the curvature of $M$ beyond its negative sign.
+
+\begin{proposition}\label{ent:compact}
+Let $N$ be a closed negatively curved manifold with fundamental group $\Gamma$. The universal covers of all closed negatively curved manifolds $M$ with the marked length spectrum of $N$, equipped with the action of $\Gamma$, form a precompact family in the pointed equivariant Gromov--Hausdorff topology.
+\end{proposition}
+
+\subsection*{Part III: Scale-free direction-sphere diameter rigidity without pinching}
+
+For a Riemannian manifold $Z$, let $SZ$ denote its unit tangent bundle, $S_zZ$ the unit tangent sphere at $z\in Z$, and $\pi:SZ\to Z$ the footpoint projection; a \emph{strict contact diffeomorphism} between unit tangent bundles is a diffeomorphism preserving their canonical contact $1$-forms. Given smooth closed connected Riemannian manifolds $M,N$ with universal covers $X,Y$ and a lifted conjugacy $h:SX\to SY$ of their geodesic flows, write $P_x=\pi h(S_xX)\subset Y$ for the projected direction sphere at $x\in X$. The proof of Theorem~\ref{ent:near} reduces rigidity to showing $\sup_x\operatorname{diam}P_x\to 0$. Part~III proves a unified, scale-free diameter rigidity theorem in nonpositive curvature that closes Theorem~\ref{ent:near} without curvature pinching or Anosov hypotheses. Put $c_4=4.4$, and for $n\ge 5$ let $t_n>0$ be the unique solution of $t_n\coth t_n=(n+\sqrt{n-1})/(n-\sqrt{n-1})$ and set $c_n=t_n\sqrt{(4n+2)/(3n)}$ (so $n^{1/4}c_n\to 2\sqrt{2}$ as $n\to\infty$).
+
+\begin{theorem}\label{diam:size}
+Let $M,N$ be smooth closed connected Riemannian manifolds of dimension $n\ge 4$ with universal covers $X,Y$ and sectional curvatures $\sec_M\le 0$ and $-\kappa\le\sec_N\le 0$, where $\kappa>0$. Let $h:SM\to SN$ be a smooth strict contact diffeomorphism that intertwines the geodesic flows and commutes with velocity reversal $v\mapsto -v$, lifted to $SX\to SY$ with $P_x=\pi h(S_xX)$. If
+\begin{equation}\label{eq:diam_1}
+             \sup_{x\in X}\operatorname{diam}P_x
+                        <\frac{c_n}{\sqrt\kappa},
+\end{equation}
+then $M$ and $N$ are isometric by a map that induces the same isomorphism of fundamental groups as $h$. If $\sec_N<0$, then $h$ is the differential of this isometry.
+\end{theorem}
+
+In particular, if $M,N$ are negatively curved with equal marked length spectra, $n\ge 4$, $\sec_N\ge -1$, and $\sup_x\operatorname{diam}P_x<c_n$, then the marking is induced by an isometry, with no upper curvature bound away from zero. Condition~\eqref{eq:diam_1} enters only through a second moment of distances from the centre to the feet (see \eqref{eq:diam_6} and \eqref{eq:diam_7} for $n\ge 5$, and \eqref{eq:diam_10} for $n=4$). The final assertion needs $\sec_N<0$: on a flat torus, a smooth odd function $f$ on the unit sphere that is not a first harmonic yields $h(x,v)=(x+f(v)v+\nabla f(v),v)$, which satisfies the hypotheses for small $\kappa$ without being the differential of an isometry (compare \cite[after Theorem~7.1]{GoelBL}).
+
+\subsection*{Appendix A: Moving walls for surfaces and hyperbolic spaces}
+
+In Appendix~\ref{app:walls}, we adapt the minimax height-centre construction of Part~III to heights measured from moving totally geodesic walls $\exp_o(s^\perp)$, yielding an explicit area-nonincreasing (and in higher dimensions volume-nonincreasing) centre map $o:M\to N$ (with differential $do$) for fronts of arbitrary size.
+
+\begin{theorem}\label{wall:main}
+Let $M,N$ be smooth closed connected Riemannian manifolds of dimension $n\ge 2$. Let $M$ have nonpositive curvature or an Anosov geodesic flow. Let $N$ be a surface of nonpositive curvature that is not flat, or let $n\ge 3$ and let the curvature of $N$ be constant and negative. Let $h:SM\to SN$ be a $C^1$ diffeomorphism that intertwines the geodesic flows, preserves the canonical contact $1$-forms, and commutes with reversal. Then $h$ induces an isomorphism of the fundamental groups of $M$ and $N$, and the centre $o:M\to N$ defined in Appendix~\ref{app:walls} is a $C^1$ map that induces the same isomorphism and satisfies $|\det do|\le 1$ everywhere. Hence $o$ is an isometry. If $\sec_N<0$, then $h$ is its differential.
+\end{theorem}
+
+\begin{corollary}\label{wall:cor}
+Two closed negatively curved manifolds with the same marked length spectrum are isometric if they are surfaces \cite{O,C}, or if one of them has constant negative curvature \cite{Ha,BCG1}. The isometry is in the class of the marking.
+\end{corollary}
+
+Theorem~\ref{wall:main} proves no new case of rigidity (all pairs are already known to be isometric by \cite{C,CFF} for surfaces and \cite{BCG1} for hyperbolic $N$); its value is the short, direct, entropy-free construction of an explicit map with $|\det do|\le 1$. For surfaces, Corollary~\ref{wall:cor} uses only \cite{Ha92,FO}; in higher dimensions it uses \cite[Theorem~1.2]{D} (for flows with a $C^1$ Anosov splitting, regularity of the conjugacy was proved earlier by Hamenst\"adt \cite{Ha93}; see also \cite{GRH}).
+
+\subsection*{Relation to earlier work and companion papers}
+
+This paper builds directly on the natural-map rigidity framework of Besson, Courtois, and Gallot \cite{BCG1,BCG2} and Ruan \cite{RuanC}, the minimal-filling projections of Burago and Ivanov \cite{BI10,BI} and Ruan \cite{Ruan}, the injective hull and extremal-function theory of Isbell \cite{I}, Dress \cite{Dr}, Lang \cite{La}, and Biswas \cite{Bis}, the contact-flow regularity and volume theorems of D'Ambrosio \cite{D} and Wu and Peng \cite{WPS}, and the height and curvature-on-balls methods of Wu and Peng \cite{WPI,WPB}.
+
+\paragraph{Volume conjecture.} Croke, Dairbekov, and Sharafutdinov \cite{CDS} stated the volume conjecture $\ell_{g_1}\ge\ell_{g_0}\implies\vol(g_1)\ge\vol(g_0)$ (see \cite[Conjecture~3.13]{CK}). Croke and Dairbekov \cite{CDa} proved it for surfaces and for conformal metrics. For surfaces, Cossarini and Sabourau \cite{CoS} removed the curvature assumption on $g_1$ and treated reversible Finsler metrics, asking for the analogous result in higher dimensions \cite[Question~15.1]{CoS}. Guillarmou and Lefeuvre \cite[Theorem~2]{GL} proved the conjecture when $g_1$ is close to $g_0$. For locally symmetric $g_0$, it follows for arbitrary $g_1$ from \cite{BCG1} since longer closed curves give smaller entropy. For equal marked lengths and locally symmetric $g_0$, volume equality is due to Hamenst\"adt \cite{Ha}; for general negatively curved manifolds it is proved in the preprint \cite[Theorem~1.3]{D} (see also \cite[Corollary~1.2]{WPS} for two metrics on one manifold). In dimension $n\ge 3$, Theorem~\ref{vol:main} is, as far as we know, the first result for a target $N$ that is not locally symmetric and a competitor $M$ that is neither close nor conformal to $N$.
+
+\paragraph{Marked length spectrum rigidity.} Otal \cite{O} and Croke \cite{C} proved the Burns--Katok conjecture for surfaces (with extensions in \cite{CFF,GLP}), and D'Ambrosio \cite{D} gives a proof in dimension three. Locally symmetric targets are rigid in every dimension $n\ge 3$ by \cite{Ha,BCG1,BCG2,RuanC} (see also \cite{GRH} for hyperbolic targets with $1/4$-pinched competitors). In dimensions $n\ge 4$, earlier general results are of three types: local rigidity for pairs of close metrics \cite{GL,GKL,CeL} (and quantitative almost-isometry under bounded geometry and curvature-derivative bounds in \cite{Butt}); generic rigidity outside an infinite-codimension set without explicit examples \cite{DA}; and pinched-target rigidity: Wu and Peng \cite[Corollary~1]{WPB} prove rigidity under $-\frac{3}{2}\le\sec_N\le -1$ (with scale varying from ball to ball), and our earlier companion paper \cite{GoelBL} extends this to curvature ratios $11,8,6,5$ in dimensions $n=4,5,6,7$ (\cite[Theorems~32.1, 35.1, and~36.1]{GoelBL}, and ratio $4.2$ in dimension $n=8$ via condition~(1) of \cite[Theorem~36.1]{GoelBL} with $A=5/2$, where the two checks are $1.563\le 1.6$ and $1.223<1.25$). Because non-real rank-one symmetric spaces have curvature ratio $4$, Corollary~\ref{vol:rigid}(a), Corollary~\ref{vol:uniform}, and Theorem~\ref{ent:near} are new for targets near complex hyperbolic space in real dimension $n\ge 10$, quaternionic hyperbolic space in real dimension $n\ge 12$, and the Cayley hyperbolic plane ($n=16$). Moreover, Theorem~\ref{ent:near} requires no upper curvature bound away from zero, and Theorem~\ref{ent:entropy} (almost minimal volume entropy) is new for all locally symmetric types. Stability of the Besson--Courtois--Gallot entropy inequality was studied by Song \cite{Song}; our proof of Theorem~\ref{ent:entropy} gives a direct argument passing to a limit of natural maps as in \cite{BBCG}.
+
+\paragraph{Minimal fillings.} Minimality of regions in symmetric spaces is due to \cite{BCG1}, and local filling minimality for close metrics to \cite{CDS} and Ivanov \cite{Iv13} (for discs on surfaces, see \cite{Iv11}). Burago and Ivanov \cite{BI} (for real hyperbolic space) and Ruan \cite{Ruan} (for the other rank-one symmetric spaces) proved that compact regions with metrics close to the symmetric metric are strict minimal fillings, with neighborhood size depending on the region. Their proofs contain two key ingredients shared with Part~I: a map of the form \eqref{eq:vol_6} using the perturbed Busemann functions and round measures (with exponents $\lambda+1$ in \cite{BI} and $\lambda+2$ in \cite{Ruan} instead of $\lambda$), and a quadratic Jacobian error $1+C\varepsilon\|u\|^2$ (\cite[\S\S6--7]{BI}, \cite[\S\S6--7]{Ruan}), together with counterparts of \eqref{eq:vol_8} and determinant-defect bounds (\cite[Lemmas~3.8, 6.3, Proposition~5.3]{BI}; \cite[Proposition~6.6]{Ruan}). In \cite{BI,Ruan}, the error is absorbed by a homothety with a fixed centre, which breaks equivariance and introduces dependence on the domain size. In Part~I, the determinant defect absorbs the error without a base point.
+
+\paragraph{Local condition \eqref{eq:vol_1} and non-symmetric examples.} Condition~\eqref{eq:vol_1} holds whenever every unit ball in the universal cover of $N$ is $C^3$-close to a ball in a rank-one symmetric space with sectional curvature in $[-\kappa,-1]$. In the real hyperbolic case for $n\ge 4$, the Gromov--Thurston branched covers \cite{GT} with slowly varying warping functions satisfy \eqref{eq:vol_1} while not being homotopy equivalent to any locally symmetric manifold. For the other types no such examples are known: Minemyer's almost $1/4$-pinched metrics \cite{Min} on the complex hyperbolic branched covers of Stover and Toledo \cite{ST} do not have curvature close to a symmetric space in a shell around the ramification locus, so by Lemma~\ref{vol:model} $|\nabla R|$ is not small there.
+
+\paragraph{Relation to our earlier companion papers \cite{GoelE} and \cite{GoelBL}.} This paper continues the project on marked length spectrum rigidity that includes \cite{GoelE} (finiteness of negatively curved metrics with equal marked lengths under curvature bounds, and uniform small-diameter rigidity) and \cite{GoelBL} (Anosov detection, three-dimensional rigidity, and global $1/5$-pinching and local integral curvature bounds in dimensions $4$--$7$). What is new here is: (i)~the volume conjecture of Croke--Dairbekov--Sharafutdinov, uniform $C^3$ Burns--Katok rigidity, and domain-independent minimal fillings for all almost locally symmetric targets in dimensions $n\ge 3$ against arbitrary competitors $M$ (Part~I); (ii)~$C^0$ and almost-minimal-entropy rigidity near all rank-one locally symmetric manifolds in dimensions $n\ge 4$ together with equivariant Gromov--Hausdorff precompactness (Part~II); (iii)~a unified, scale-free direction-sphere diameter theorem in nonpositive curvature without curvature pinching or Anosov assumptions (Part~III; using the matrix and moment inequalities of \cite[Theorems~32.1 and~34.1]{GoelBL} for $n=4$), which sharpens and unifies the pinched diameter criteria \cite[Theorems~24.1 and~28.1]{GoelBL} (where the constant in dimension four was $c_4^{\mathrm{old}}=t_4\sqrt{18/12}\approx 3.05$, improved here to $c_4=4.4$, while \cite[Theorems~24.1 and~28.1]{GoelBL} allow a source without conjugate points when the target is strictly negatively curved, and \cite[Theorems~33.1--35.1]{GoelBL} allow nonpositive targets under integral bounds); and (iv)~an explicit area-nonincreasing (and in higher dimensions volume-nonincreasing) map for surfaces and hyperbolic spaces (Appendix~\ref{app:walls}). For small direction spheres in variable curvature, Wu and Peng \cite[Theorem~B]{WPI} gave a first non-explicit radius depending on curvature bounds and a modulus of continuity of curvature; \cite[Theorem~1.1]{GoelE} removed the modulus for $n\ge 4$. Since Wu and Peng \cite[(6)]{WPI} show $\operatorname{diam}P_x\le\operatorname{arcosh}2$ when $\sec_N\le -1$, \eqref{eq:diam_1} recovers the interval $[-11,-1]$ in dimension four from \cite[Theorem~32.1]{GoelBL} (while for $n=5,6,7$ the ratios $8,6,5$ of \cite[Theorem~36.1]{GoelBL} remain larger than what \eqref{eq:diam_1} gives alone). In dimension three, marked isometry holds without \eqref{eq:diam_1} and without curvature assumptions on $M$ given a $C^1$ time conjugacy \cite[Theorem~7.1]{GoelBL}, which is why Theorem~\ref{diam:size} takes $n\ge 4$.
+
+\section{Idea of the proof}\label{sec:idea}
+
+Each part of the paper builds an equivariant map to the universal cover $Y$ of $N$ from boundary or directional \emph{heights} (defined on the cover $X$ of $M$ associated to $\ker f_*$ in Theorem~\ref{vol:main}, on the glued space $X=\Omega'\cup(Y\setminus\operatorname{int}\Omega)$ in Theorem~\ref{vol:filling}, and on the universal cover $X$ of $M$ in Parts~II--III and Appendix~\ref{app:walls}), and converts near-equality of Jacobians into vanishing of the heights. Two reusable mechanisms stand out---\emph{partners at infinity} in Part~I and the \emph{height centre} in Part~III---alongside the defect-absorption, limiting-height, and moving-wall arguments below:
+
+\paragraph{1. Partners at infinity (Part~I, Lemmas~\ref{vol:retract}, \ref{vol:heights}, and~\ref{vol:even}).}
+To handle an arbitrary competitor $M$ with no curvature condition, we lift $f$ to the cover $X$ associated to $\ker f_*$. The length inequality implies $d_Y(\tilde f(x),\tilde f(x'))\le d_X(x,x')+C_1$. Using the retraction of Dress \cite{Dr} and Isbell \cite{I} onto the space of extremal functions on $\partial Y$ (the injective hull of $Y$ by Biswas \cite{Bis}), we construct an equivariant $1$-Lipschitz map $x\mapsto B(x,\cdot)$ into extremal functions. We call this boundary pairing \emph{partners at infinity}: for every point $x\in X$, basepoint $y\in Y$, and boundary direction $\xi\in\partial Y$, the height $u(\xi)=\Theta(x,y,\xi)=B(x,\xi)-b_\xi(y,o)$ satisfies $u(\xi)+u(\zeta)\ge -2(\xi|\zeta)_y$, with equality attained at some \emph{partner} $\zeta\ne\xi$. Extremality replaces the missing opposite-vector symmetry $v\mapsto -v$ of a negatively curved competitor.
+
+\paragraph{2. Absorbing the Jacobian error by the defect (Part~I, Sections~\ref{sec:vol-map}--\ref{sec:vol-end}).}
+Define $F(x)=y$ as the unique zero of $\Phi(x,y)=\int s_\xi(y)e^{-\lambda(y)\Theta(x,y,\xi)}\,ds_y(\xi)$ near the bounded-height set $P_x$. For symmetric $Y$, the algebraic determinant inequality of Besson--Courtois--Gallot gives $|\Jac F|\le 1$. For general almost symmetric $Y$, the main matrix $K_s$ in $\partial_y\Phi$ satisfies two exact identities: $\tr K_s=\lambda$ everywhere and $\int K_s\,ds=\frac{\lambda}{n}I$. Consequently the linear error in $\log|\Jac F|$ cancels, leaving $\log|\Jac F|\le -cD+\eta a^2$, where $D$ is the determinant-and-alignment defect and $a^2=\int u^2\,ds$ is the squared $L^2$ height norm. When $\vol M\le\vol N$, integrating over $M$ bounds the total defect and preimage excess by $\eta\int_M a^2$. The determinant defect then absorbs the quadratic error without a base point: a Poincar\'e inequality on preimage balls $F^{-1}(B(o,R))$ (proved by pushing forward superlevel sets modulo two so no orientation is needed, allowing non-orientable fillings in Theorem~\ref{vol:filling}) shows that heights are locally close to a function $m(\xi)$ independent of $x$. Meanwhile, partners at infinity force $u_+(s)=\frac12(u(s)+u(-s))$ to be controlled by local oscillations of $W(x,\xi)$ near the geodesic joining $s$ and its partner. Hence $m(\xi)+m(\zeta)$ is small on well-separated pairs, forcing $m$ small and $\int_M a^2\le (\tfrac14+\tfrac14)\int_M a^2$, so $a=0$ and $F$ is an isometry.
+
+\paragraph{3. Point-independent limiting heights and entropy compactness (Part~II, Sections~\ref{sec:ent-heights}--\ref{sec:ent-end}).}
+For Theorem~\ref{ent:near} ($C^0$ closeness near a fixed locally symmetric manifold $(N_0,g_0)$), we cannot differentiate the curvature of $g_i$; instead we compose the conjugacy heights with the Besson--Courtois--Gallot natural map $F_i:X_i\to(Y,g_0)$ of the symmetric model itself, which has $|\Jac F_i|\le(h_i/h_0)^n\to 1$. Almost-equality of Jacobians forces the gradient $\nabla_x W_i(x,\xi)$ of the shifted height $W_i(x,\xi)=\Theta_i(x,o,\xi)-b^0_\xi(F_i(x),o)$ to vanish in $L^1$, so by a push-forward Poincar\'e inequality on balls of $(Y,g_0)$, the limiting height $W(\xi)$ is independent of $x$. Equivariance then makes $W$ $\Gamma$-invariant on $\partial Y$, hence constant by minimality of the $\Gamma$-action, and two opposite inequalities from Lemma~\ref{ent:heights}(b) force that constant to be zero. Thus $\operatorname{diam}P_{x_i}\to 0$, and Theorem~\ref{diam:size} finishes Theorem~\ref{ent:near}. For Theorem~\ref{ent:entropy} (almost minimal volume entropy), Gromov's diameter bound and Cheeger--Gromov compactness produce a $C^1$ limit metric $g_\infty$ together with a limiting $1$-Lipschitz homotopy equivalence $F:(N_\infty,g_\infty)\to(N_0,g_0)$ of equal volume; as in \cite{BBCG}, $F$ is an isometry, reducing Theorem~\ref{ent:entropy} to Theorem~\ref{ent:near}.
+
+\paragraph{4. The height centre (Part~III, Sections~\ref{sec:diam-heights}--\ref{sec:diam-centre}).}
+To prove Theorem~\ref{diam:size} without curvature pinching or a continuous selection of vectors, we define for each direction $s\in S_oY$ a single critical height $c(x,o,s)$ of $\Phi_{o,s}(y)=\langle s,\log_o y\rangle$ on the front $P_x$ via a minimax over large immersed spheres $y_T(S_xX)$ and define what we call the \emph{height centre} $o(x)$ as the unique zero of the first moment $\mathcal H(x,o)=n\int c(x,o,s)\,s\,ds$. Because the Hessian excess $K(o,y)=\operatorname{Hess}_o(\frac12 d(o,y)^2)-I$ satisfies $0\le K(o,p_s)\le J(\kappa r_s^2)I$ with $J(u)=\sqrt{u}\coth\sqrt{u}-1$ concave, a scale-free second-moment bound at a zero of $\mathcal H$ shows $\det(I+E)\ge 1$ under $\operatorname{diam}P_x<c_n/\sqrt{\kappa}$, forcing $|\det do|\le 1$ and hence an isometry.
+
+\paragraph{5. Moving totally geodesic walls (Appendix~\ref{app:walls}).}
+For nonpositively curved non-flat surfaces and constant negative curvature targets in all dimensions, replacing $\log_o$ by the signed distance $\Phi_{o,s}$ from the totally geodesic wall $\Pi(o,s)=\exp_o(s^\perp)$ that passes through and moves with $o$ makes $-\nabla_o H=n\int a_s\,s\otimes s^\flat\,ds\ge I$ automatically for fronts of any size, because nonpositive curvature makes the normal Jacobi factor satisfy $a_s\ge 1$. Equal volumes immediately force $o$ to be an isometry.
+
+
+\section{Geometry of the almost locally symmetric target}\label{sec:vol-geom}
+
+Let $Y$ be a complete simply connected manifold with \eqref{eq:vol_1} and with boundary $\partial$ at infinity. If $Y$ is the universal cover of $N$, let $\Gamma=\pi_1(N)$. In Theorem~\ref{vol:filling} let $\Gamma$ be trivial. For $\xi\ne\zeta$ in $\partial$ and $y,y'\in Y$ let
+\[
+ b_\xi(y,y')=\lim_{z\to\xi}\big(d(y,z)-d(y',z)\big),\qquad
+ (\xi|\zeta)_y=\tfrac12\big(b_\xi(y,q)+b_\zeta(y,q)\big)\ge0
+\]
+with any point $q$ on the geodesic with the ends $\xi,\zeta$. For a third point $p$ we have $2(\xi|\zeta)_y=b_\xi(y,p)+b_\zeta(y,p)+2(\xi|\zeta)_p$. For $y\in Y$ let $s_\xi(y)\in S_yY$ be the unit vector with the end $\xi$, and for $s\in S_yY$ let $\xi_s$ be its end. Then $\nabla_yb_\xi(y,y')=-s_\xi(y)$. We write $\angle_y(\xi,\zeta)$ for the angle of $s_\xi(y)$ and $s_\zeta(y)$.
+
+Below $c,C>0$ are constants that depend only on $n$ and $\kappa$. By $\eta$ we denote positive numbers that depend only on $n,\kappa,\varepsilon$ and tend to zero for $\varepsilon\to0$. Both may change from line to line, and we assume that $\varepsilon\le1$ is small enough, depending on $n$ and $\kappa$. We write $ds$ or $ds_y$ for the round probability measure on $S_yY$ and also for its image on $\partial$ under $s\mapsto\xi_s$. Let $U_s$ be the Hessian of $b_{\xi_s}(\cdot,y)$ at $y$, so $\nabla_ws_\xi=-U_sw$. It is zero on $s$, and on $s^\perp$ it lies between $1$ and $\sqrt\kappa$.
+
+The symmetric spaces of rank one are $\mathbb KH^m$ with $\mathbb K=\mathbb R,\mathbb C,\mathbb H,\mathbb O$ of real dimension $d=1,2,4,8$ ($m=2$ for $\mathbb O$, and $m\ge2$ in general). If the largest curvature is $-1$, then $U_s$ is $1$ on the complement of the $\mathbb K$-line of $s$ and $2$ on the rest of this line, and $\tr U_s=n+d-2$ is the entropy.
+
+\begin{lemma}\label{vol:model}
+There is a $\Gamma$-invariant $C^1$ function $\lambda$ on $Y$ with $|\nabla\lambda|\le\eta$ and $1\le\lambda\le C$, and for each $y$ there is a symmetric space $S$ of rank one with curvature in $[-\kappa,-1]$ up to an error $\eta$, with entropy $\lambda(y)$ and with an identification of $T_yY$ with a tangent space of $S$, such that the curvature tensors of $Y$ at $y$ and of $S$ differ by at most $\eta$ and $|U_s-U^S_s|\le\eta$ for all $s\in S_yY$. The type $\mathbb K$ of $S$ does not depend on $y$.
+\end{lemma}
+
+\begin{proof}
+Suppose there are manifolds $Y_i$ as above with $\varepsilon_i\to0$ and points $y_i\in Y_i$ where the curvature tensor $R$ has at least a fixed distance from the curvature tensors of all symmetric spaces of rank one with curvature in $[-\kappa,-1]$. The $Y_i$ have infinite injectivity radius and bounds for $R$ and $\nabla R$. So in harmonic coordinates a subsequence converges in $C^{2}$ on bounded sets to a complete simply connected manifold $Y_\infty$ with a $C^{2,\alpha}$ metric and with $\nabla R=0$ in the weak sense. By elliptic regularity it is smooth. So it is a symmetric space with curvature in $[-\kappa,-1]$, hence of rank one. This is a contradiction. The curvature tensors of the symmetric spaces with these bounds form compact sets, one for each type, and these are disjoint. By continuity the type is constant on $Y$. For a type the scalar curvature is $-a\lambda^2$ with the entropy $\lambda$ and a constant $a>0$. We put $\lambda(y)=(-\operatorname{scal}(y)/a)^{1/2}$. This is close to the entropy of the space found above, and we change the scale of this space such that $\lambda(y)$ is its entropy. Finally let $U_{s,T}$ be the shape operator at $y$ of the sphere of radius $T$ about $\exp_y(Ts)$. The Riccati equation and $\sec\le-1$ give $|U_s-U_{s,T}|\le Ce^{-2T}$ for $T\ge1$, and $U_{s,T}$ depends continuously on the curvature on a ball of radius $T$. By the same compactness $U_s$ is close to $U_s^S$.
+\end{proof}
+
+\begin{lemma}\label{vol:round}
+Fix $o\in Y$. For $y\in Y$ we have $ds_y=\rho_y(\xi)\,ds_o$ on $\partial$, with a positive function $\rho_y(\xi)$ that is $C^1$ in $y$. Its logarithmic gradient $q_s=\nabla_y\log\rho_y(\xi_s)$ is a continuous function of $s\in SY$, and
+\begin{equation}\label{eq:vol_2}
+\langle q_s,s\rangle=\tr U_s,\qquad |q_s-\lambda(y)s|\le\eta .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $y\ne z$ let $\mathcal A(y,z)$ be the determinant of the map that sends $w\in T_yY$, $w\perp[y,z]$, to $J(z)$ for the Jacobi field $J$ on $[y,z]$ with $J(y)=0$, $J'(y)=w$. It is symmetric in $y$ and $z$. For $\xi\in\partial$ let $z_T$ be the point at distance $T$ from $o$ on the ray from $o$ to $\xi$. For $T>d(o,y)$ the map $f_T:S_oY\to S_yY$ that sends $s_\xi(o)$ to the direction of $z_T$ at $y$ is a diffeomorphism with the Jacobian
+$\mathcal A(o,z_T)\cos\theta_T/\mathcal A(y,z_T)$, where $\theta_T$ is the angle at $z_T$ between the geodesics to $o$ and to $y$. For $T\to\infty$ the maps $f_T$ converge uniformly to the map $s_\xi(o)\mapsto s_\xi(y)$, and $\theta_T\to0$ uniformly. We show that $Q(y,z)=-\nabla_y\log\mathcal A(y,z)$ converges uniformly if $z=\exp_y(\ell s)$ and $\ell\to\infty$. Call the limit $q_s$. Then the logarithm of the Jacobian of $f_T$, which is $\log\cos\theta_T$ plus the integral of $Q(\cdot,z_T)$ on a path from $o$ to $y$, converges uniformly for $y$ in compact sets, together with its gradient in $y$. This proves the first claim.
+
+For the derivative in the direction $s$ we have $\langle Q(y,z),s\rangle=\tr U_{s,\ell}\to\tr U_s$. Now let $w\perp s$ be a unit vector. Let $\gamma:[0,\ell]\to Y$ be the geodesic from $z$ to $y$ and $V(t)$ the shape operator at $\gamma(t)$ of the sphere about $z$. So $V'+V^2+R_{\dot\gamma}=0$ with $R_{\dot\gamma}=R(\cdot,\dot\gamma)\dot\gamma$, and $\log\mathcal A(z,y)$ is $\int\tr V\,dt$ up to a normalization at $t=0$ that does not depend on $\gamma$. We move $y$ in the direction $w$ and $z$ is fixed. Then $\gamma$ changes by the Jacobi field $Z$ with $Z(0)=0$, $Z(\ell)=w$, and $|Z(t)|,|Z'(t)|\le Ce^{-(\ell-t)}$ by $\sec\le-1$. Let $\delta$ denote the derivative of matrices in orthonormal frames of $\dot\gamma^\perp$ that are parallel along the geodesics from $z$ and move at $z$ with the speed $|Z'(0)|$. The covariant derivative of the frames in the direction $Z$ at time $t$ is at most $C|Z'(0)|+C\int_0^t|Z|$. So
+\begin{equation}\label{eq:vol_3}
+|\delta R_{\dot\gamma}(t)|\le Ce^{-(\ell-t)} .
+\end{equation}
+From $(\delta V)'+V\delta V+\delta V\,V=-\delta R_{\dot\gamma}$ and $\delta V(0)=0$ we get
+\[
+    \delta\int_0^\ell\tr V\,dt=-\int_0^\ell\tr(A\,\delta R_{\dot\gamma})\,dt,\qquad
+       A'=VA+AV-I,\quad A(\ell)=0 ,
+\]
+because the derivative of $\tr(A\,\delta V)$ is $-\tr\delta V-\tr(A\,\delta R_{\dot\gamma})$. Since $V\ge1$, we have $0\le A\le\frac12$. So $\langle Q(y,z),w\rangle=\int_0^\ell\tr(A\,\delta R_{\dot\gamma})dt$, and by \eqref{eq:vol_3} the part of the integral at distance more than $T$ from $y$ is at most $Ce^{-T}$. In the remaining part $V$, $Z$ and the frames have limits for $\ell\to\infty$, with an exponential rate that depends only on $n$ and $\kappa$. This proves the uniform convergence, and $q_s$ is continuous.
+
+By these estimates $q_s$ is up to $Ce^{-T}$ a function of $R$ and $\nabla R$ on the ball of radius $T$ about $y$. For the space $S$ it is $\lambda s$, since the round measures of a symmetric space satisfy $ds_y=e^{-\lambda b_\xi(y,o)}ds_o$. By the compactness in the proof of Lemma~\ref{vol:model}, where also $\nabla R_i\to0=\nabla R_\infty$ uniformly, we get the second claim in \eqref{eq:vol_2}.
+\end{proof}
+
+By \eqref{eq:vol_2}, $|\nabla\lambda|\le\eta$ and $\nabla_yb_\xi(y,p)=-s_\xi(y)$
+\begin{equation}\label{eq:vol_4}
+ds_y=e^{-\lambda(y)b_\xi(y,p)+O(\eta r^2)}ds_p\qquad\text{for }d(y,p)\le r,\ r\ge1 .
+\end{equation}
+So $ds_y$ and $ds_p$ have densities to each other between constants that depend only on $n,\kappa$ and $r$.
+
+\begin{lemma}\label{vol:pairs}
+Let $o\in Y$ and let $Q\subset\partial\times\partial$ be the set of all pairs with angle at least $\pi/6$ at $o$. There is $r_0=r_0(n,\kappa)$ such that for $B=B(o,r_0)$ and every nonnegative measurable function $\psi$ on $\partial\times\partial$
+\[
+    \int_B\int_{S_yY}\psi(\xi_s,\xi_{-s})\,ds_y\,dy\ \ge\ c\int_Q\psi(\xi,\zeta)\,ds_o(\xi)\,ds_o(\zeta).
+\]
+\end{lemma}
+
+\begin{proof}
+Since $\sec\le-1$, the geodesics of the pairs in $Q$ meet $B(o,r_0-1)$ for a suitable $r_0$. By \eqref{eq:vol_4} we may write the left side as an integral over $\xi$ with $ds_o$ and over $y\in B$ with $dy$. Fix $\xi$ and let $\Sigma$ be the horosphere at $\xi$ through $o$. For $p\in\Sigma$ let $\zeta(p)$ be the other end of the geodesic from $\xi$ through $p$. In the coordinates $y=(p,t)$, with $p\in\Sigma$ and the arc length $t$ on this geodesic, $dy\ge c\,dp\,dt$ on $B$. If $(\xi,\zeta(p))\in Q$, then the part of the geodesic in $B$ has length at least one. So it is enough to show that the image $\zeta(K)$ of a set $K$ in a fixed bounded part of $\Sigma$ has at most the measure $C\vol(K)$ for $ds_o$. Let $z_T(p)$ be the point at distance $T$ from $p$ on the geodesic to $\zeta(p)$, and let $\zeta_T(p)\in S_oY$ be its direction at $o$. The maps $\zeta_T$ converge uniformly on compact sets to $\zeta$, which is a homeomorphism onto an open set. So for a compact set $K$ in a bounded open set $V\subset\Sigma$ we have $\zeta(K)\subset\zeta_T(V)$ for large $T$, by the degree. Hence it is enough to bound the Jacobians of the $\zeta_T$. Such a Jacobian is at most the quotient of two determinants of Jacobi matrices at $z_T(p)$, one along $[p,z_T]$ with $J(0)=I$, $J'(0)=U$, where $1\le U\le\sqrt\kappa$, and one along $[o,z_T]$ with $J(0)=0$, $J'(0)=I$. Their logarithms are integrals of the traces of solutions $V_1,V_2\ge1$ of Riccati equations, up to constants from the first unit of time. The two geodesics end at the same point and their distance at time $t$ is at most $Ce^{-t}$, up to a bounded shift of time. As for \eqref{eq:vol_3} the curvature operators differ by at most $Ce^{-t}$, so the Riccati equations give $|V_1-V_2|\le Ce^{-t}$. So the quotient is bounded.
+\end{proof}
+
+\begin{lemma}\label{vol:angles}
+Let $y\in Y$ and $\xi\ne\zeta$ in $\partial$, let $q$ be the point next to $y$ on the geodesic with the ends $\xi,\zeta$, and $\varphi=\pi-\angle_y(\xi,\zeta)$.
+
+{\rm(a)} $\log\cosh d(y,q)\le(\xi|\zeta)_y\le-\log\cos\frac\varphi2$ and $\varphi\le C\,d(y,q)$. So $\varphi\le C(\xi|\zeta)_y^{1/2}$.
+
+{\rm(b)} Let $r\ge0$ and $d(y,p)\le r$. Then $|s_\xi(p)-s_\zeta(p)|\le e^{Cr}\big(|s_\xi(y)-s_\zeta(y)|+\eta r\big)$.
+
+{\rm(c)} For every $E$ there are $c_E,C_E>0$, depending on $E,n,\kappa$, such that for all $\omega,\zeta,\zeta'\in\partial$ with $\zeta'\ne\omega$, $e=(\zeta'|\omega)_y\le E$ and $t=|s_\zeta(y)-s_{\zeta'}(y)|\le c_E$ and for small $\varepsilon$, depending on $E$, we have $\zeta\ne\omega$ and
+\[
+       2(\zeta|\omega)_y-2(\zeta'|\omega)_y\le C_E\big(t\sqrt e+t^2+\eta\,e\big).
+\]
+\end{lemma}
+
+\begin{proof}
+(a) The segment $[y,q]$ is orthogonal to the geodesic, so comparison with curvature $-1$ gives $b_\xi(y,q)\ge\log\cosh d(y,q)$, and the same for $\zeta$. The second inequality is the comparison of triangles with the angle $\pi-\varphi$ at $y$. We have $s_\xi(q)=-s_\zeta(q)$, and along $[q,y]$ both vectors turn at most with the speed $\sqrt\kappa$. So $|s_\xi(y)+s_\zeta(y)|\le2\sqrt\kappa\,d(y,q)$. For the last claim note that $\log\cosh d\ge cd^2$ if $d\le1$, and that $\varphi\le\pi$.
+
+(b) Along the segment from $y$ to $p$ the vector $s_\xi-s_\zeta$ has the covariant derivative $-(U_{s_\xi}-U_{s_\zeta})w$ with a unit vector $w$. By Lemma~\ref{vol:model} its norm is at most $C|s_\xi-s_\zeta|+2\eta$, since $U^S_s$ is a Lipschitz function of $s$.
+
+(c) Let $q$ be the point next to $y$ on the geodesic with the ends $\zeta',\omega$. By (a) $d(y,q)\le C_E\sqrt e$. By (b) $|s_\zeta(p)-s_{\zeta'}(p)|\le C_E(t+\eta\sqrt e)$ for all $p\in[y,q]$. The rules for $b$ give
+\[
+  2(\zeta|\omega)_y-2(\zeta'|\omega)_y=2(\zeta|\omega)_q+b_\zeta(y,q)-b_{\zeta'}(y,q) .
+\]
+The difference of the last two terms is at most $C_E\sqrt e\,(t+\eta\sqrt e)$. At $q$ the vectors of $\zeta'$ and $\omega$ are opposite, so $\pi-\angle_q(\zeta,\omega)\le C_E(t+\eta\sqrt e)$. If $t$ and $\eta$ are small, then this is less than $\frac\pi2$, so $\zeta\ne\omega$, and (a) gives $2(\zeta|\omega)_q\le C_E(t+\eta\sqrt e)^2$.
+\end{proof}
+
+\section{Extremal functions and partners at infinity}\label{sec:vol-heights}
+
+For $y\in Y$ let $\mathcal E_y$ be the set of all bounded functions $u$ on $\partial$ with
+\begin{equation}\label{eq:vol_5}
+u(\xi)+u(\zeta)\ge-2(\xi|\zeta)_y\qquad\text{for all }\xi\ne\zeta
+\end{equation}
+such that for every $\xi$ there is $\zeta\ne\xi$ with equality in \eqref{eq:vol_5}. Such a $\zeta$ is called a partner of $\xi$. We also write $u(s)$ for $u(\xi_s)$.
+
+Fix $o\in Y$. Let $\Delta$ be the set of all bounded functions $\varphi$ on $\partial$ with $\varphi(\xi)+\varphi(\zeta)\ge-2(\xi|\zeta)_o$ for $\xi\ne\zeta$, and put
+\[
+        \varphi^*(\xi)=\sup_{\zeta\ne\xi}\big(-2(\xi|\zeta)_o-\varphi(\zeta)\big)\le\varphi(\xi) .
+\]
+An isometry $\gamma$ of $Y$ acts on functions by $(\gamma\varphi)(\gamma\xi)=\varphi(\xi)+b_\xi(o,\gamma^{-1}o)$. Since $2(\gamma\xi|\gamma\zeta)_o=2(\xi|\zeta)_{\gamma^{-1}o}=2(\xi|\zeta)_o-b_\xi(o,\gamma^{-1}o)-b_\zeta(o,\gamma^{-1}o)$, it maps $\Delta$ to $\Delta$ and commutes with $*$.
+
+The following retraction is the one of Dress \cite{Dr} for metric spaces, see also Lang \cite{La}. The space of extremal functions on $\partial$ is studied by Biswas \cite{Bis}, who shows that it is the injective hull of $Y$. We do not use this.
+
+\begin{lemma}\label{vol:retract}
+There is a map $p:\Delta\to\Delta$ with the following properties. {\rm(i)} $p(\varphi)=p(\varphi)^*$, this function is continuous, and for every $\xi$ there is $\zeta\ne\xi$ with $p(\varphi)(\xi)+p(\varphi)(\zeta)=-2(\xi|\zeta)_o$. {\rm(ii)} $\sup|p(\varphi)-p(\psi)|\le\sup|\varphi-\psi|$. {\rm(iii)} $p(\varphi)=\varphi$ if $\varphi=\varphi^*$. {\rm(iv)} $p$ commutes with the isometries of $Y$.
+\end{lemma}
+
+\begin{proof}
+Let $\varphi\in\Delta$. If $\zeta$ is the other end of the geodesic from $\xi$ through $o$, then $(\xi|\zeta)_o=0$. So $-\sup\varphi\le\varphi^*\le\varphi$. In the definition of $\varphi^*$ only those $\zeta$ matter for which $(\xi|\zeta)_o\le\sup|\varphi|+1$. The set of these pairs is compact, and $(\xi|\zeta)_o$ is uniformly continuous on it. So $\varphi^*$ is continuous. If $\varphi=\varphi^*$, then $\varphi$ is continuous and the supremum is attained. We have $\sup|\varphi^*-\psi^*|\le\sup|\varphi-\psi|$. Put $q(\varphi)=\frac12(\varphi+\varphi^*)\le\varphi$. From $\varphi(\xi)+\varphi^*(\zeta)\ge-2(\xi|\zeta)_o$ and the same with $\xi$ and $\zeta$ exchanged we get $q(\varphi)\in\Delta$. Let $\varphi_0=\varphi$ and $\varphi_{i+1}=q(\varphi_i)$. Since $\varphi_{i+1}\le\varphi_i$, we have $\varphi_{i+1}^*\ge\varphi_i^*$, so $0\le\varphi_{i+1}-\varphi_{i+1}^*\le\frac12(\varphi_i-\varphi_i^*)$. Hence $\varphi_i-\varphi_{i+1}=\frac12(\varphi_i-\varphi_i^*)\le2^{-i-1}\sup(\varphi-\varphi^*)$, and the $\varphi_i$ converge uniformly to a function $p(\varphi)\in\Delta$ with $p(\varphi)=p(\varphi)^*$. The other claims hold for $q$ and pass to the limit.
+\end{proof}
+
+Let $M,N$ and $f$ be as in Theorem~\ref{vol:main}. Since $f$ has degree one, $f_*:\pi_1(M)\to\Gamma$ is onto. Let $X\to M$ be the cover with $\pi_1(X)=\ker f_*$. So $\Gamma$ acts on $X$ with $X/\Gamma=M$, and $f$ lifts to a $\Gamma$-equivariant map $\tilde f:X\to Y$.
+
+\begin{lemma}\label{vol:heights}
+There is a function $B:X\times\partial\to\mathbb R$ with the following properties for $\Theta(x,y,\xi)=B(x,\xi)-b_\xi(y,o)$. {\rm(i)} $|\Theta(x,y,\xi)-\Theta(x',y,\xi)|\le d_X(x,x')$ for all $\xi$. {\rm(ii)} $\Theta(\gamma x,\gamma y,\gamma\xi)=\Theta(x,y,\xi)$ for $\gamma\in\Gamma$. {\rm(iii)} $\Theta(x,y,\cdot)\in\mathcal E_y$ for all $x\in X$ and $y\in Y$, and this function is continuous.
+\end{lemma}
+
+\begin{proof}
+\emph{Large distances.} We show that there is a constant $C_1$, which depends on $M$, $N$ and $f$, with
+\[
+            d_Y(\tilde f(x),\tilde f(x'))\le d_X(x,x')+C_1\qquad\text{for }x,x'\in X .
+\]
+Since $X/\Gamma$ is compact, we may assume $x=x_0$ and $x'=\gamma x_0$ with a fixed point $x_0$. Let $y_0=\tilde f(x_0)$. Choose three closed geodesics of $N$ with different images. The axes of the corresponding elements of $\Gamma$ have six different ends. So high powers of these elements give $s_1,s_2,s_3\in\Gamma$ such that the six directions at $y_0$ of the points $s_i^{\pm1}y_0$ have pairwise angles at least $2\theta$, and the distances $d(y_0,s_iy_0)$ are at least $L$ (as large as we want) for a fixed $\theta>0$. In curvature at most $-1$ there are $L$ and $C$, depending on $\theta$, such that a broken geodesic with sides of length at least $L$ and angles at least $\theta$ is a quasigeodesic, and the distance of its ends is at least the sum of the lengths of the sides minus $C$ for each corner. Let $d(y_0,\gamma y_0)\ge L$. At most one $i$ has the property that the direction of $s_iy_0$ has an angle less than $\theta$ with that of $\gamma^{-1}y_0$, and at most one $i$ that the direction of $s_i^{-1}y_0$ has an angle less than $\theta$ with that of $\gamma y_0$. We take $s=s_i$ for the third one. The images of $[y_0,\gamma y_0]\cup[\gamma y_0,\gamma sy_0]$ under the powers of $\gamma s$ form a broken geodesic. Its angle at $\gamma y_0$ is the angle at $y_0$ between the directions of $\gamma^{-1}y_0$ and $sy_0$, and its angle at $\gamma sy_0$ is the angle at $y_0$ between the directions of $s^{-1}y_0$ and $\gamma y_0$. Both are at least $\theta$. So the translation length of $\gamma s$ on $Y$ is at least $d(y_0,\gamma y_0)-2C$. A curve in $X$ from $x_0$ to $\gamma sx_0$ projects to a closed curve $c$ in $M$, and $f\circ c$ is in the class of $\gamma s$. By assumption its length is at least the translation length of $\gamma s$. Hence $d_X(x_0,\gamma sx_0)\ge d(y_0,\gamma y_0)-2C$, and $d_X(\gamma x_0,\gamma sx_0)=d_X(x_0,s_ix_0)$ is bounded.
+
+\emph{Definition of $B$.} Put
+\[
+        B_1(x,\xi)=\inf_{x'\in X}\big(d_X(x,x')+b_\xi(\tilde f(x'),o)\big) .
+\]
+We have $b_\xi(\tilde f(x),o)-C_1\le B_1(x,\xi)\le b_\xi(\tilde f(x),o)$, because $b_\xi(\cdot,o)$ has Lipschitz constant one. For $\xi\ne\zeta$ and $x',x''\in X$ let $y'=\tilde f(x')$, $y''=\tilde f(x'')$. Then
+\[
+\begin{aligned}
+ d_X(x,x')+d_X(x,x'')+b_\xi(y',o)+b_\zeta(y'',o)&\ge d_Y(y',y'')-C_1+b_\xi(y',o)+b_\zeta(y'',o)\\
+   &\ge b_\xi(y'',o)+b_\zeta(y'',o)-C_1\ge-2(\xi|\zeta)_o-C_1 .
+\end{aligned}
+\]
+So $B_1(x,\cdot)+C_1\in\Delta$, and we put $B(x,\cdot)=p(B_1(x,\cdot)+C_1)$. Since $B_1(\cdot,\xi)$ has Lipschitz constant one for every $\xi$, we have $\sup_\xi|B_1(x,\xi)-B_1(x',\xi)|\le d_X(x,x')$, and Lemma~\ref{vol:retract}(ii) gives (i). From $b_{\gamma\xi}(\gamma y,o)=b_\xi(y,o)+b_\xi(o,\gamma^{-1}o)$ we get $B_1(\gamma x,\cdot)=\gamma B_1(x,\cdot)$, so $B(\gamma x,\cdot)=\gamma B(x,\cdot)$, and this is (ii). Claim (iii) follows from Lemma~\ref{vol:retract}(i) and $2(\xi|\zeta)_y=b_\xi(y,o)+b_\zeta(y,o)+2(\xi|\zeta)_o$.
+\end{proof}
+
+For the rest of the proof we fix $B$ and $\Theta$. We have $\nabla_y\Theta=s_\xi(y)$. For fixed $y$ and $\xi$ the function $\Theta(\cdot,y,\xi)$ is differentiable almost everywhere. We write $\nabla_x\Theta=-\sigma_\xi(x)$, so
+\[
+                             |\sigma_\xi(x)|\le1 .
+\]
+By Fubini's theorem, for almost all $x\in X$ the vector $\sigma_\xi(x)$ exists for almost all $\xi$. The measures $ds_y$ on $\partial$ have the same null sets by \eqref{eq:vol_4}. If $X=Y$ and $B(x,\xi)=b_\xi(x,o)$, then $\sigma_\xi(x)=s_\xi(x)$.
+
+There is a universal constant $C_0$ such that for every $x\in X$ the set $P_x$ of all $z\in Y$ with $|\Theta(x,z,\cdot)|\le C_0$ is not empty. Let $\delta$ be a constant of hyperbolicity for spaces with $\sec\le-1$, so $\min\{(\xi|\zeta)_z,(\zeta|\omega)_z\}\le(\xi|\omega)_z+\delta$. Let $\zeta$ be a partner of some $\xi$ for $\Theta(x,o,\cdot)$. Equality in \eqref{eq:vol_5} does not depend on $y$, so they are partners for all $y$. If $z$ moves on the geodesic with the ends $\xi,\zeta$, then $\Theta(x,z,\xi)$ changes with speed one. So there is $z$ on this geodesic with $\Theta(x,z,\xi)=0$, and then $\Theta(x,z,\zeta)=0$. By \eqref{eq:vol_5} $\Theta(x,z,\omega)\ge-2(\xi|\omega)_z$ and $\Theta(x,z,\omega)\ge-2(\zeta|\omega)_z$ for all $\omega\ne\xi,\zeta$. One of these products is at most $\delta$ since $(\xi|\zeta)_z=0$. So $\Theta(x,z,\cdot)\ge-2\delta$, and since every $\omega$ has a partner, $\Theta(x,z,\cdot)\le2\delta$. This proves the claim with $C_0=2\delta$. (For conjugate geodesic flows such bounds are in \cite[\S3]{WPI}.) For $z,z'\in P_x$ we have $|b_\xi(z,z')|\le2C_0$ for all $\xi$, so $d(z,z')\le2C_0$.
+
+\section{The natural map and its Jacobian}\label{sec:vol-map}
+
+For $x\in X$ and $y\in Y$ put
+\begin{equation}\label{eq:vol_6}
+\Phi(x,y)=\int_{\partial}s_\xi(y)\,e^{-\lambda(y)\Theta(x,y,\xi)}\,ds_y(\xi)\in T_yY .
+\end{equation}
+
+\begin{lemma}\label{vol:map}
+For every $x\in X$ there is exactly one $y=F(x)$ with $d(y,P_x)\le C$ and $\Phi(x,y)=0$, for a suitable constant $C$. The map $F:X\to Y$ is $\Gamma$-equivariant and has a Lipschitz constant at most $C$, and $|\Theta(x,F(x),\cdot)|\le C$. Let $u(s)=\Theta(x,F(x),\xi_s)$ for $s\in S_{F(x)}Y$. Then $u\in\mathcal E_{F(x)}$, and for almost every $x$
+\begin{equation}\label{eq:vol_7}
+\begin{gathered}
+  DF=\lambda G^{-1}E,\qquad E=\int s\otimes\sigma_{\xi_s}(x)\,e^{-\lambda u}ds,\\
+  G=\int\big(K_s+u\,s\otimes\nabla\lambda\big)e^{-\lambda u}ds,\qquad K_s=U_s+\lambda\,s\otimes s-s\otimes q_s .
+  \end{gathered}
+\end{equation}
+Moreover
+\begin{equation}\label{eq:vol_8}
+\tr K_s=\lambda\ \text{ for all }s,\qquad \int K_s\,ds=\tfrac\lambda n I,\qquad |K_s-U^S_s|\le\eta .
+\end{equation}
+\end{lemma}
+
+Here $(a\otimes b)(w)=a\langle b,w\rangle$, and in $E$ the second factor belongs to $T_xX$.
+
+\begin{proof}
+By $\nabla_ws_\xi=-U_sw$, $\nabla_y\Theta=s$ and Lemma~\ref{vol:round} the function $\Phi$ is of class $C^1$ in $y$ with $\partial_y\Phi=-G$, where $G$ is given by \eqref{eq:vol_7} with $u=\Theta(x,y,\cdot)$. This derivative is continuous in $x$ and $y$. In $x$ the function $\Phi$ is locally Lipschitz, and if $\sigma_\xi(x)$ exists for almost all $\xi$, then $\partial_x\Phi=\lambda E$. The first part of \eqref{eq:vol_8} is \eqref{eq:vol_2}. For the second one differentiate $\int s_\xi(y)\,ds_y(\xi)=0$ in $y$. This gives $\int(-U_s+s\otimes q_s)ds=0$, and $\int s\otimes s\,ds=I/n$. The third part follows from Lemma~\ref{vol:model} and \eqref{eq:vol_2}.
+
+\emph{Existence.} Let $z\in P_x$. We have $\Theta(x,y,\xi)=\Theta(x,z,\xi)-b_\xi(y,z)$. With \eqref{eq:vol_4} the measure $e^{-\lambda\Theta(x,y,\cdot)}ds_y$ is $e^{-\lambda(y)\Theta(x,z,\cdot)+O(\eta r^2)}ds_z$ for $d(y,z)\le r$, $r\ge1$. Since $|\Theta(x,z,\cdot)|\le C_0$, its density for $ds_z$ lies between two constants, which do not depend on $r$ if $\eta r^2\le1$. Let $e\in S_yY$ be the direction away from $z$. Since $\sec\le-1$, for every $\theta>0$ there is $r_\theta$ such that $\langle s_\xi(y),e\rangle\le-\frac12$ if $d(y,z)\ge r_\theta$ and the angle at $z$ between $\xi$ and $y$ is at least $\theta$. The set of all $\xi$ with a smaller angle has small measure. So there is $r_1\ge2C_0+1$, depending on $n$ and $\kappa$, such that for small $\eta$ we have $\langle\Phi(x,y),e\rangle<0$ if $r_1\le d(y,z)\le2r_1$.
+
+For $y\in B(z,2r_1)$ the heights $u$ are bounded, and by \eqref{eq:vol_8} $G$ differs by at most $\eta$ from $\int U_s^Se^{-\lambda u}ds\ge cI$. So $\det G>0$ at every zero in this ball. The field $-\Phi(x,\cdot)$ points outwards on the sphere of radius $r_1$ about $z$, and all its zeros in the ball have index one. So there is exactly one zero in $B(z,r_1)$, and none in $B(z,2r_1)\setminus B(z,r_1)$. If $z'\in P_x$ is another point, then $d(z,z')\le2C_0\le r_1$, and the zero for $z$ lies in $B(z',2r_1)$. So it is the zero for $z'$. If $d(x,x')\le1$ and $z'\in P_{x'}$, then $d(z,z')\le2C_0+1\le r_1$, so the zero for $x'$ lies in $B(z,2r_1)$ too. The symmetric part of $G$ is at least $cI$ on this whole ball. This and $|\Phi(x,y)-\Phi(x',y)|\le C\,d(x,x')$ show that $F$ has the Lipschitz constant $C$. If $F$ is differentiable at $x$ and $\sigma_\xi(x)$ exists for almost all $\xi$, then the derivative of $\Phi(x,F(x))=0$ gives \eqref{eq:vol_7}.
+\end{proof}
+
+The map $F$ induces a map $\bar F:M\to N$. It is homotopic to $f$, since both have $\Gamma$-equivariant lifts $X\to Y$ and $Y$ has unique geodesics. So $\bar F$ has degree one, it is onto, and $F$ is proper of degree one.
+
+For almost all $x\in X$, $y=F(x)$ and the heights $u$ of Lemma~\ref{vol:map} let
+\[
+  a(x)^2=\int u^2ds,\qquad H=\frac{\int s\otimes s\,e^{-\lambda u}ds}{\int e^{-\lambda u}ds},\qquad
+  D(x)=\min_O\int|s-O\sigma_{\xi_s}(x)|^2ds+\big|H-\tfrac1nI\big|^2,
+\]
+where $O$ runs through all linear isometries $T_xX\to T_yY$. We choose a minimum $O=O_x$ that depends measurably on $x$ and is equivariant under $\Gamma$. For this we choose it on a fundamental domain. The functions $a$ and $D$ are $\Gamma$-invariant and bounded by $C$.
+
+\begin{lemma}\label{vol:jacobian}
+$\log|\Jac F|\le-cD+\eta a^2$ and $|DF-O_x|\le C\sqrt D+\eta a$ almost everywhere on $X$.
+\end{lemma}
+
+\begin{proof}
+\emph{The symmetric case.} Let $m$ be the probability measure proportional to $e^{-\lambda u}ds$ on $S_yY$, let $E_1=\int s\otimes\sigma\,dm$ with $\sigma=\sigma_{\xi_s}(x)$ and $G_1=\int U^S_s\,dm$. We show
+\begin{equation}\label{eq:vol_9}
+\log|\det(\lambda G_1^{-1}E_1)|\le-c\,D .
+\end{equation}
+The left side does not change if $S$ is scaled, so let the largest curvature of $S$ be $-1$. The matrix $G_1$ is a linear function of $H$. We have $\tr G_1=\lambda$, and $G_1=\frac\lambda nI$ for $H=\frac1nI$. The algebraic inequality of Besson, Courtois and Gallot \cite{BCG1}, see \cite{RuanC} for $\mathbb O$, says that
+\[
+       g(H)=\log\det(\tfrac n\lambda G_1)-\tfrac12\log\det(nH)\ge0
+\]
+for $n\ge3$, with equality only for $H=\frac1nI$. The second derivative there is positive. Indeed, for $H=\frac1nI+h$ with $\tr h=0$ we have $G_1=\frac\lambda nI+L(h)$ with $|L(h)|\le d\,|h|$. For $\mathbb R,\mathbb C,\mathbb H$ this is clear from $L(h)=-h+\sum_jJ_jhJ_j^{T}$ with the $d-1$ orthogonal complex structures $J_j$. For $\mathbb O$ the projection to the line of $s$ is $\frac12(I+\sum_{a=1}^9\langle\gamma_as,s\rangle\gamma_a)$ with the generators $\gamma_a$ of the spin representation of $\operatorname{Spin}(9)$. So $L(h)=-2h+\frac12\sum_a\tr(\gamma_ah)\gamma_a$, which is $6h$ on the span of the $\gamma_a$ and $-2h$ on its complement. The quadratic part of $g$ is $\frac{n^2}4|h|^2-\frac{n^2}{2\lambda^2}|L(h)|^2$, and $\lambda=n+d-2>\sqrt2\,d$ since $n\ge2d$, or $n\ge3$ if $d=1$. As the density of $m$ is bounded from below, $H\ge cI$ and $G_1\ge cI$. By compactness $g(H)\ge c_1|H-\frac1nI|^2$. See also \cite[Appendix~B]{BCG1} and \cite[(6) and Corollary~4.9]{RuanC}.
+
+Let $D_1=\min_O\int|s-O\sigma|^2dm\le2$. If $E_1=PO$ is a polar decomposition with $P\ge0$, then $\tr P=\int\langle s,O\sigma\rangle dm\le1-\frac12D_1$, since $|\sigma|\le1$. So $|\det(nE_1)|\le(1-\frac12D_1)^n\le e^{-nD_1/2}$. By the Cauchy--Schwarz inequality also $|\det(nE_1)|\le\det(nH)^{1/2}\det(nH')^{1/2}\le\det(nH)^{1/2}$, where $H'=\int\sigma\otimes\sigma\,dm$ has trace at most one. We take the first estimate with weight $\theta$ and the second one with weight $1-\theta$. Then
+\[
+  \log|\det(\lambda G_1^{-1}E_1)|\le-\tfrac{\theta n}2D_1-\tfrac\theta2\log\det(nH)-g(H)
+     \le-\tfrac{\theta n}2D_1+(C\theta-c_1)\big|H-\tfrac1nI\big|^2,
+\]
+since $\tr H=1$ and $H\ge cI$. With small $\theta$ and since $m\ge c\,ds$ this gives \eqref{eq:vol_9}.
+
+\emph{The general case.} Let $\mu=\int e^{-\lambda u}ds$. By \eqref{eq:vol_8} $\int(K_s-U^S_s)ds=0$, so
+\[
+   G=\mu G_1+\Delta,\qquad \Delta=\int(K_s-U^S_s)(e^{-\lambda u}-1)ds+\int u\,e^{-\lambda u}s\,ds\otimes\nabla\lambda .
+\]
+Hence $|\Delta|\le\eta a$. The first integral has trace zero. From $\int s\,e^{-\lambda u}ds=0=\int s\,ds$ we get $|\int u\,s\,ds|\le Ca^2$ and $|\int u\,e^{-\lambda u}s\,ds|\le Ca^2$. So $|\tr\Delta|\le\eta a^2$. Also $|\mu G_1-\frac\lambda nI|\le Ca$, because $\int U^S_sds=\frac\lambda nI$. So
+\[
+   \log\det G=\log\det(\mu G_1)+\tr\big((\mu G_1)^{-1}\Delta\big)+O(|\Delta|^2)\ge\log\det(\mu G_1)-\eta a^2 .
+\]
+Since $E=\mu E_1$, the first claim follows from \eqref{eq:vol_9}. For the second one, $E_1=\int s\otimes O^*s\,dm+\int s\otimes(\sigma-O^*s)dm=HO+O(\sqrt D)=\frac1nO+O(\sqrt D)$ and $G_1=\frac\lambda nI+O(\sqrt D)$.
+\end{proof}
+
+Let $\#(y)\ge1$ be the number of preimages of $y\in N$ under $\bar F$. This is also the number of preimages under $F$ of a lift of $y$. Since $D$ and $a$ are bounded, Lemma~\ref{vol:jacobian} gives $|\Jac F|\le1-cD+\eta a^2$ with other constants. With the area formula we get
+\[
+    \vol N+\int_N(\#-1)\,dy=\int_M|\Jac F|\,dx\le\vol M-\int_M(cD-\eta a^2)dx .
+\]
+\emph{From now on we assume $\vol M\le\vol N$.} Then
+\begin{equation}\label{eq:vol_10}
+\int_MD\,dx+\int_N(\#-1)\,dy\le\eta\int_Ma^2dx .
+\end{equation}
+We will show that this implies $a=0$.
+
+\section{Even part of the heights}\label{sec:vol-even}
+
+For $u\in\mathcal E_y$ put $u_+(s)=\frac12(u(s)+u(-s))$. We have $u_+\ge0$ by \eqref{eq:vol_5}, since $\xi_s$ and $\xi_{-s}$ are the ends of a geodesic through $y$. Let $\mathcal Mu(s)$ be the supremum of the means of $|u|$ over all balls in $S_yY$ with centre $s$, and $\mathcal M_\pm u(s)=\mathcal Mu(s)+\mathcal Mu(-s)$. By the maximal theorem $\int(\mathcal M_\pm u)^2ds\le C\int u^2ds$.
+
+\begin{lemma}\label{vol:size}
+Let $u\in\mathcal E_y$ and $|u|\le C$.
+
+{\rm(a)} Let $s,s_1\in S_yY$, $S=|u(s_1)|>0$ and $\rho=\min\{|s-s_1|,|s+s_1|\}$. Then $\mathcal M_\pm u(s)\ge c\,S\,\big(\sqrt S/(\rho+\sqrt S)\big)^{n-1}$.
+
+{\rm(b)} For all $K,A\ge1$ there are $\hat c,\hat C>0$, depending on $K,A,n,\kappa$, such that the following holds for small $\varepsilon$, depending on $K$ and $A$. Let $0<h\le C$ and $\mathcal M_\pm u(s)\le Kh$. Let $s'$ be at distance at most $A\sqrt h$ from $s$ or from $-s$, and let $\omega$ be a partner of $\xi_{s'}$. Then $|u(s')|\le \hat Ch$ and $(\xi_{s'}|\omega)_y\le \hat Ch$. If $s_1\in S_yY$ and $t=|s'-s_1|\le \hat c$, then
+\[
+            u(s')-u(s_1)\le \hat C\big(t\sqrt h+t^2+\eta h\big) .
+\]
+\end{lemma}
+
+\begin{proof}
+(a) If $u(s_1)=-S$, let $s_2=s_1$ and $S'=S$. If $u(s_1)=S$, let $\xi_{s_2}$ be a partner of $\xi_{s_1}$ and $e_1=(\xi_{s_1}|\xi_{s_2})_y$. Then $u(s_2)=-S-2e_1=:-S'$. In both cases $u(s_2)=-S'$ with $S\le S'\le C$, and by Lemma~\ref{vol:angles}(a) the vector $-s_2$ has distance at most $C\sqrt{S'}$ from $s_1$ or from $-s_1$. If $|s_3+s_2|\le c\sqrt{S'}$ with a small $c$, then $(\xi_{s_3}|\xi_{s_2})_y\le\frac14S'$ by Lemma~\ref{vol:angles}(a), and \eqref{eq:vol_5} gives $u(s_3)\ge S'-\frac12S'$. The ball of these $s_3$ lies in the ball of radius $\rho+C\sqrt{S'}$ about $s$ or $-s$. So $\mathcal M_\pm u(s)\ge cS'(\sqrt{S'}/(\rho+C\sqrt{S'}))^{n-1}$. This increases with $S'$.
+
+(b) Let $s_1$ be any vector and $S,\rho$ as in (a). If $\rho\le\sqrt S$, then (a) gives $S\le CKh$. Otherwise $S^{(n+1)/2}\le CKh\rho^{n-1}$. Therefore
+\begin{equation}\label{eq:vol_11}
+|u(s_1)|\le C_Kh\big(1+(\rho/\sqrt h)^\beta\big),\qquad\beta=\frac{2(n-1)}{n+1}<2 .
+\end{equation}
+This gives the bound for $u(s')$. Let $e=(\xi_{s'}|\omega)_y$. By Lemma~\ref{vol:angles}(a) the distance of $s_\omega(y)$ from $s$ or $-s$ is at most $A\sqrt h+C\sqrt e$. So \eqref{eq:vol_11} gives
+\[
+   2e=-u(\xi_{s'})-u(\omega)\le C_Kh\big(2+A^\beta+(A+C\sqrt{e/h})^\beta\big),
+\]
+and since $\beta<2$ this bounds $e/h$. Now $u(s')=-u(\omega)-2e$ and $u(s_1)\ge-u(\omega)-2(\xi_{s_1}|\omega)_y$. So $u(s')-u(s_1)\le2(\xi_{s_1}|\omega)_y-2(\xi_{s'}|\omega)_y$, and Lemma~\ref{vol:angles}(c) proves the last claim. (There we use $(\xi_{s'}|\omega)_y\le\hat Ch\le C$.)
+\end{proof}
+
+For $x\in X$ and $\xi\in\partial$ let $W(x,\xi)=\Theta(x,F(x),\xi)$. So $u(s)=W(x,\xi_s)$ are the heights at $x$. Let $r_0$ be the number of Lemma~\ref{vol:pairs}.
+
+\begin{lemma}\label{vol:even}
+For every $\mu>0$ there are $C_\mu,R_\mu\ge1$ and $\varepsilon_\mu>0$, depending on $\mu,n,\kappa$, such that for $\varepsilon\le\varepsilon_\mu$ the following holds. Let $o\in Y$, $B=B(o,r_0)$ and $B_+=B(o,r_0+R_\mu)$, and let $m$ be a measurable function on $\partial$ with $|m|\le C$. Then
+\[
+   \int_{F^{-1}(B)}\int u_+^2\,ds\,dx\le\mu\int_{F^{-1}(B)}a^2dx+C_\mu\Lambda,
+\]
+\[
+   \Lambda=\int_{F^{-1}(B_+)}\Big(\int_\partial|W(x,\xi)-m(\xi)|^2ds_o(\xi)+D(x)\Big)dx+\int_{B_+}(\#-1)\,dy .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $x\in F^{-1}(B)$, $y=F(x)$, $s\in S_yY$ and $h=u_+(s)>0$. Let $K\ge1$. The set of all $s$ with $\mathcal M_\pm u(s)\ge Kh$ contributes at most $K^{-2}\int(\mathcal M_\pm u)^2ds\le CK^{-2}a(x)^2$ to $\int u_+^2ds$. We fix $K$ with $CK^{-2}\le\mu$. Now let $\mathcal M_\pm u(s)<Kh$. In the rest of the proof $c',C'$ are positive constants that depend on $\mu,n,\kappa$. They may change, and $\varepsilon$ is so small, depending on them, that all terms with $\eta$ below are as small as we need.
+
+\emph{The partner of $s$.} Let $\xi=\xi_s$, let $\zeta$ be a partner of $\xi$ and $e=(\xi|\zeta)_y$. By Lemma~\ref{vol:size}(b) with $A=1$ we have $e\le C'h$, and by Lemma~\ref{vol:angles}(a) $|s_\zeta(y)+s|\le C\sqrt e$. We claim $e\ge c'h$. This is clear if $C\sqrt e$ is larger than the constant $\hat c$ in Lemma~\ref{vol:size}(b), since $h\le C$. Otherwise we use the last claim of this lemma with $-s$ and $s_\zeta(y)$ in place of $s'$ and $s_1$. It gives
+\[
+      2h=u(s)+u(-s)=-2e-u(\zeta)+u(-s)\le C'\big(\sqrt{eh}+e+\eta h\big) .
+\]
+For small $\eta$ this shows $e\ge c'h$.
+
+\emph{Other heights at $x$.} Let $r=\tau_0\sqrt h$ with a small number $\tau_0$, which depends on $\mu,n,\kappa$ and is chosen now. Let $\xi',\zeta'\in\partial$ with $|s_{\xi'}(y)-s|\le r$ and $|s_{\zeta'}(y)-s_\zeta(y)|\le r$. The vectors $s_{\xi'}(y)$ and $s_{\zeta'}(y)$ have distance at most $A\sqrt h$ from $s$ and $-s$ with a constant $A=C'$. So Lemma~\ref{vol:size}(b) gives $u(\xi')\le u(\xi)+\frac e8$ and $u(\zeta')\le u(\zeta)+\frac e8$, if $\tau_0$ and $\eta$ are small. Hence
+\[
+          W(x,\xi')+W(x,\zeta')\le-2e+\tfrac e4 .
+\]
+
+\emph{Heights at other points.} Let $q$ be the point next to $y$ on the geodesic with the ends $\xi,\zeta$. So $d(y,q)\le C'\sqrt h$. Let $x'\in X$ with $d(F(x'),q)\le r$ and $y'=F(x')$. We have $s_\xi(q)=-s_\zeta(q)$. By Lemma~\ref{vol:angles}(b) $|s_{\xi'}(q)-s_\xi(q)|\le C'(r+\eta\sqrt h)$, and the same holds for $\zeta',\zeta$. From $q$ to $y'$ the vectors turn at most by $\sqrt\kappa\,r$. So $\pi-\angle_{y'}(\xi',\zeta')\le C'(r+\eta\sqrt h)$. Here the constant $C'$ does not depend on the choice of $\tau_0$. So if $\tau_0$ and $\eta$ are small, Lemma~\ref{vol:angles}(a) gives $2(\xi'|\zeta')_{y'}\le\frac e4$, and by \eqref{eq:vol_5}
+\[
+          W(x',\xi')+W(x',\zeta')\ge-\tfrac e4 .
+\]
+Let $w(x,\xi)=|W(x,\xi)-m(\xi)|$. The two inequalities show
+\begin{equation}\label{eq:vol_12}
+c'h\le w(x,\xi')+w(x,\zeta')+w(x',\xi')+w(x',\zeta')
+\end{equation}
+for all $\xi',\zeta',x'$ as above.
+
+\emph{Means.} Since $F$ is onto and proper, there is a measurable map $y'\mapsto x(y')$ with $F(x(y'))=y'$. Put $w_Y(s')=w(x(y'),\xi_{s'})$ for $s'\in S_{y'}Y$. For $s\in SY$ with foot $y$ and $\rho>0$ let $Q_\rho(s)$ be the set of all $s'\in SY$ whose foot $y'$ has distance at most $\rho$ from $y$ and whose parallel translate to $y$ has distance at most $\rho$ from $s$. For $\rho\le R_\mu$ these sets satisfy the conditions of the maximal theorem (doubling and engulfing) for the measure $ds_{y'}dy'$ with constants that depend on $R_\mu,n,\kappa$, since the holonomy along a triangle with sides at most $\rho$ is at most $C'\rho$. Let $\mathcal M'$ be the maximal function of the means over $Q_\rho(s)$, $\rho\le R_\mu$. We take the mean of \eqref{eq:vol_12} over all $\xi',\zeta'$ and all $y'\in B(q,r)$ with $x'=x(y')$. The ball of radius $r$ about $s_\zeta(y)$ lies in the ball of radius $C'\sqrt h$ about $-s$, and the set of all $s_{\xi'}(y')$ lies in $Q_{C'\sqrt h}(s)$ and has at least the measure $c'h^{(2n-1)/2}$, since $ds_y$ and $ds_{y'}$ are comparable by \eqref{eq:vol_4}. The same holds for $\zeta'$ and $-s$. With $R_\mu\ge C'\sqrt h$ for all $h\le C$ this gives
+\[
+    u_+(s)=h\le C'\big(\mathcal M_\pm w(x,\cdot)(s)+\mathcal M'w_Y(s)+\mathcal M'w_Y(-s)\big) .
+\]
+Here $\mathcal M_\pm w(x,\cdot)$ is taken on $S_yY$. We square and integrate over $s$ and over $x\in F^{-1}(B)$. By the maximal theorem and \eqref{eq:vol_4} the first term gives at most $C'\int_{F^{-1}(B)}\int_\partial w(x,\xi)^2ds_o(\xi)dx$. For the other terms let $g(y)$ be the integral of $(\mathcal M'w_Y)^2$ over $S_yY$, where $w_Y$ is replaced by zero over the complement of $B_+$. The function $g$ is bounded by a constant $C$, since $w\le C$. If $|\Jac F(x)|<\frac12$, then $D(x)\ge c$ by the second claim of Lemma~\ref{vol:jacobian}. So
+\[
+\begin{aligned}
+   \int_{F^{-1}(B)}g(F(x))dx&\le2\int_{F^{-1}(B)}g(F(x))|\Jac F(x)|dx+C\int_{F^{-1}(B)}D\,dx\\
+     &\le2\int_Bg\,dy+C\int_B(\#-1)dy+C\int_{F^{-1}(B)}D\,dx ,
+\end{aligned}
+\]
+and by the maximal theorem and the area formula
+\[
+   \int_Bg\,dy\le C'\int_{B_+}\int_\partial w(x(y'),\xi)^2ds_o(\xi)dy'
+      \le C'\int_{F^{-1}(B_+)}\int_\partial w(x',\xi)^2\,|\Jac F(x')|\,ds_o(\xi)dx' .
+\]
+Since $|\Jac F|\le C$, all terms are at most $C'\Lambda$.
+\end{proof}
+
+\section{A basepoint-free Poincar\'e inequality}\label{sec:vol-poincare}
+
+Let $R\ge1$ and $o\in Y$, let $B=B(o,R)$ and $B'=F^{-1}(B)\subset X$. Put
+\[
+     \omega^2=\int_{B'}(D+\eta a^2)\,dx+\int_B(\#-1)\,dy ,
+\]
+with a fixed $\eta$ for which Lemma~\ref{vol:jacobian} and $|DF-O_x|^2\le C(D+\eta a^2)$ hold.
+
+\begin{lemma}\label{vol:poincare}
+There are $c_R\in(0,1]$ and $C_R>0$ depending on $R,n,\kappa$ such that for $\omega^2\le c_R$ and every locally Lipschitz function $g$ on $X$ with $|g|\le A$ there is a number $m$ with $|m|\le A$ and
+\[
+    \int_{B'}(g-m)^2dx\le C_R\int_{B'}|\nabla g|^2dx+C_RA^2\omega^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+In this proof $C$ depends also on $R$. We count preimages modulo two, so no orientation is needed, and $X$ need not be connected. Points where $F$ is not differentiable or $\Jac F=0$ have an image of measure zero. Let $\psi\ge0$ be a locally Lipschitz function on $X$, and for $t>0$ let $E_t=\{\psi>t\}$ and let $A_t$ be the set of all $y\in B$ for which the number of points in $F^{-1}(y)\cap E_t$ is odd. This number is finite for almost all $y$. We claim that the perimeters of the sets $A_t$ in the open ball $B$ satisfy
+\[
+          \int_0^\infty\operatorname{Per}(A_t;B)\,dt\le C\int_{B'}|\nabla\psi|\,dx .
+\]
+By the coarea formula the right side is $C\int_0^\infty\operatorname{Per}(E_t;B')dt$. For almost all $t$ the set $E_t\cap B'$ is a chain modulo two of dimension $n$ in $B'$ whose boundary in $B'$ has the finite mass $\operatorname{Per}(E_t;B')$. The set $A_t$ is its image under the proper Lipschitz map $F:B'\to B$, because in the top dimension the push-forward modulo two counts the preimages modulo two. The boundary of the image is the image of the boundary, and its mass is at most $C\operatorname{Per}(E_t;B')$, since $F$ has the Lipschitz constant $C$. This proves the claim.
+
+Let $B_1\subset B$ be the set of all $y$ with $\#(y)=1$, and for $y\in B_1$ let $x(y)$ be the preimage. The complement of $B_1$ in $B$ has measure at most $\int_B(\#-1)\le c_R$. Let $m$ be a median of $y\mapsto g(x(y))$ on $B_1$. Then $|m|\le A$, and if $c_R$ is small, then each of the sets $\{y\in B_1:g(x(y))\le m\}$ and $\{y\in B_1:g(x(y))\ge m\}$ has measure at least $\frac14\vol B$. Let $\psi^\pm=((g-m)^\pm)^2$ with the positive and the negative part. These functions are locally Lipschitz. We take $\psi=\psi^+$. A point $y\in B_1$ lies in $A_t$ if and only if $\psi^+(x(y))>t$. So $A_t$ does not meet the first of these sets. The exponential map at $o$ makes $B$ bi-Lipschitz to a Euclidean ball, with constants that depend on $R,n,\kappa$. So the relative isoperimetric inequality on $B$ gives $\vol A_t\le C\operatorname{Per}(A_t;B)$, and
+\[
+   \int_{B_1}\psi^+(x(y))\,dy\le\int_0^\infty\vol A_t\,dt\le C\int_{B'}|\nabla\psi^+|dx\le C\,\|g-m\|\,\|\nabla g\| ,
+\]
+with the norms of $L^2(B')$. The same holds for $\psi^-$ with the second set. Now
+\[
+  \int_{B'}(g-m)^2|\Jac F|dx=\int_B\sum_{F(x)=y}(g-m)^2dy\le\int_{B_1}(\psi^++\psi^-)(x(y))\,dy+4A^2\int_{B\setminus B_1}\#\,dy ,
+\]
+and the last integral is at most $2\int_B(\#-1)\le2\omega^2$. By Lemma~\ref{vol:jacobian} $1-|\Jac F|\le C|DF-O_x|\le C(D+\eta a^2)^{1/2}$. So
+\[
+  \int_{B'}(g-m)^2(1-|\Jac F|)dx\le2AC\int_{B'}|g-m|(D+\eta a^2)^{1/2}dx\le CA\,\|g-m\|\,\omega .
+\]
+Together $\|g-m\|^2\le C\|g-m\|(\|\nabla g\|+A\omega)+CA^2\omega^2$. This implies the claim. (All norms are finite, since $F$ is proper.)
+\end{proof}
+
+\section{Proofs of Theorems~\ref{vol:main} and~\ref{vol:filling} and Corollaries~\ref{vol:rigid}--\ref{vol:uniform}}\label{sec:vol-end}
+
+We show that there is a constant $C$ such that for every $\mu>0$ and $\varepsilon\le\varepsilon_\mu$, with $B$, $B_+$ and $R_\mu$ from Lemma~\ref{vol:even} and with a constant $C_\mu$ that depends on $\mu,n,\kappa$,
+\begin{equation}\label{eq:vol_13}
+\int_{F^{-1}(B)}a^2dx\le C\mu\int_{F^{-1}(B)}a^2dx+C_\mu\Big(\int_{F^{-1}(B_+)}(D+\eta a^2)\,dx+\int_{B_+}(\#-1)dy\Big).
+\end{equation}
+Let $\omega_+^2$ be the last bracket. First, $\vol F^{-1}(B_+)\le C_\mu(1+\omega_+^2)$. Indeed, the integral of $|\Jac F|$ over $F^{-1}(B_+)$ is $\int_{B_+}\#$, and where $|\Jac F|\le\frac12$ we have $D\ge c$. Since $a\le C$, \eqref{eq:vol_13} holds if $\omega_+^2$ is larger than a constant that depends on $\mu$. So let it be smaller than the number $c_R\le1$ of Lemma~\ref{vol:poincare} for $R=r_0+R_\mu$. For almost all $x$ and $\xi$
+\[
+    \nabla_xW=-\sigma_\xi(x)+DF^*s_\xi(F(x))=\big(O_x^*s_\xi-\sigma_\xi\big)+(DF-O_x)^*s_\xi .
+\]
+For $x\in F^{-1}(B_+)$ the measures $ds_o$ and $ds_{F(x)}$ are comparable by \eqref{eq:vol_4}. So with Lemma~\ref{vol:jacobian}
+\[
+    \int_\partial\int_{F^{-1}(B_+)}|\nabla_xW|^2dx\,ds_o(\xi)\le C_\mu\,\omega_+^2 .
+\]
+We apply Lemma~\ref{vol:poincare} to $W(\cdot,\xi)$ for almost every $\xi$. The least median is a measurable function $m(\xi)$ of $\xi$, and
+\begin{equation}\label{eq:vol_14}
+\int_\partial\int_{F^{-1}(B_+)}|W(x,\xi)-m(\xi)|^2dx\,ds_o(\xi)\le C_\mu\,\omega_+^2 .
+\end{equation}
+For $x\in F^{-1}(B)$ and $s\in S_{F(x)}Y$ we have $W(x,\xi_s)+W(x,\xi_{-s})=2u_+(s)$. By Lemma~\ref{vol:even} and \eqref{eq:vol_14}
+\[
+  \int_{F^{-1}(B)}\int_{S_{F(x)}Y}|m(\xi_s)+m(\xi_{-s})|^2ds\,dx\le C\tau^2,\qquad
+     \tau^2=\mu\int_{F^{-1}(B)}a^2dx+C_\mu\,\omega_+^2 .
+\]
+Here and below $C$ does not depend on $\mu$. Since $|\Jac F|\le C$ and $F$ is onto, the left side is at least $c\int_B\int_{S_yY}|m(\xi_s)+m(\xi_{-s})|^2ds\,dy$. By Lemma~\ref{vol:pairs}
+\[
+      \int_Q|m(\xi)+m(\zeta)|^2ds_o(\xi)ds_o(\zeta)\le C\tau^2 .
+\]
+For every $\xi$ the set of all $(\zeta,\zeta')$ with $(\xi,\zeta),(\xi,\zeta'),(\zeta,\zeta')\in Q$ has measure at least $c$. We integrate the square of
+\[
+      2m(\xi)=(m(\xi)+m(\zeta))+(m(\xi)+m(\zeta'))-(m(\zeta)+m(\zeta'))
+\]
+over all these triples and get $\int_\partial m^2ds_o\le C\tau^2$. The volume of $F^{-1}(B)$ is at most $C(1+\omega_+^2)\le C$. With \eqref{eq:vol_14} we obtain $\int_{F^{-1}(B)}a^2dx\le C\int_{F^{-1}(B)}\int_\partial W^2ds_o\,dx\le C\tau^2$, where the constant $C_\mu$ in $\tau^2$ has changed. This is \eqref{eq:vol_13}.
+
+Now we integrate \eqref{eq:vol_13} over all points $o$ of a fundamental domain of $\Gamma$ in $Y$. For a nonnegative $\Gamma$-invariant function $g$ on $X$ the integral of $\int_{F^{-1}(B(o,R))}g\,dx$ over $o$ is $\int_Mg(x)\vol B(F(x),R)\,dx$, and the volumes of these balls lie between constants that depend on $R$. The same holds for functions on $Y$. So with \eqref{eq:vol_10}
+\[
+   \int_Ma^2dx\le C\mu\int_Ma^2dx+C_\mu\,\eta\int_Ma^2dx .
+\]
+We choose $\mu$ with $C\mu\le\frac14$ and then $\varepsilon\le\varepsilon_\mu$ so small that $C_\mu\eta\le\frac14$. Then $\int_Ma^2dx=0$. By continuity $\Theta(x,F(x),\xi)=0$ for all $x\in X$ and $\xi\in\partial$. So $B(x,\xi)=b_\xi(F(x),o)$, and $b_\xi(F(x),F(x'))=B(x,\xi)-B(x',\xi)\le d_X(x,x')$. The maximum over $\xi$ of the left side is $d_Y(F(x),F(x'))$. So $F$ has the Lipschitz constant one, and $|\Jac F|\le1$. By \eqref{eq:vol_10} $\#=1$ almost everywhere and $\vol N=\int_M|\Jac F|\le\vol M\le\vol N$. So $|\Jac F|=1$ almost everywhere, and $\bar F$ is an isometry by \cite[Appendix~C]{BCG1}. For completeness we give the argument.
+
+\begin{lemma}\label{vol:isometry}
+Let $V,V'$ be Riemannian manifolds of dimension $n$ without boundary and $F:V\to V'$ a map with local Lipschitz constant one, $|\Jac F|=1$ almost everywhere and at most one preimage for almost every point of $V'$. Then $F$ is a smooth isometry onto an open set.
+\end{lemma}
+
+\begin{proof}
+If $F(x_1)=F(x_2)=y$ and $x_1\ne x_2$, then for small $r$ the disjoint balls $B(x_i,r)$ have images in $B(y,r)$ that are disjoint up to a null set. So $\vol B(x_1,r)+\vol B(x_2,r)\le\vol B(y,r)$, which is false for small $r$. So $F$ is injective and by invariance of domain a homeomorphism onto an open set. Let $x_1,x_2$ be close to each other, $r=d(x_1,x_2)$ and $r'=d(F(x_1),F(x_2))$. The balls $B(x_i,\frac r2)$ are disjoint and their images lie in the balls $B(F(x_i),\frac r2)$. If $r'\le\frac r2$, then the union of these two balls has at most the volume $(2-c)\omega_n(\frac r2)^n(1+O(r^2))$ with $c>0$, but the images have the volume $2\omega_n(\frac r2)^n(1+O(r^2))$. So $r'\ge\frac r2$ for small $r$, and $F^{-1}$ is locally Lipschitz. At almost every point $DF$ is a linear map with norm at most one and determinant $\pm1$, hence an isometry. So $F^{-1}$ has the local Lipschitz constant one, and $F$ is an isometry. It is smooth by the theorem of Myers and Steenrod.
+\end{proof}
+
+So $\bar F:M\to N$ is an isometry, and $f$ is homotopic to it. In particular $\vol M=\vol N$. This shows that $\vol M<\vol N$ is impossible. Conversely, if $f$ is homotopic to an isometry, then the volumes are equal. This proves Theorem~\ref{vol:main}. \qed
+
+
+\subsection*{Proofs of Corollaries~\ref{vol:rigid} and~\ref{vol:uniform}}
+
+\begin{proof}[Proof of Corollary~\ref{vol:rigid}]
+Part~(b) is Theorem~\ref{vol:main} if $N$ is orientable, since then $M$ is orientable and we can choose the orientations. If $N$ is not orientable, we apply it to the lift of $f$ to the orientation covers. The condition on the lengths passes to them, since a closed curve in the cover of $M$ has the same length as its image in $M$. The isometry in its homotopy class is unique, so it commutes with the deck transformations, and since the centralizer of a subgroup of index two in $\pi_1(N)$ is trivial, the descended isometry is homotopic to $f$. In~(a) the isomorphism is induced by a homotopy equivalence; when $\kappa<4$ the Anosov splitting of $N$ is of class $C^1$ and $\vol M=\vol N$ by \cite[Theorem~A]{Ha}, while for general $\kappa$ we have $\vol M=\vol N$ by \cite[Theorem~1.3]{D}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{vol:uniform}]
+The corollary follows from Theorem~\ref{vol:main} and Corollary~\ref{vol:rigid} with $\kappa=5$ after a small change of scale.
+\end{proof}
+
+\subsection*{Proof of Theorem~\ref{vol:filling}}
+
+We may assume that every component of $\Omega'$ meets $\partial\Omega'$, since the other components only add volume. Let $X=\Omega'\cup(Y\setminus\operatorname{int}\Omega)$, glued along $\partial\Omega$ with the help of collars. This is a smooth manifold, which need not be orientable, with a Riemannian metric on each of the two parts, and the two metrics need not agree on $\partial\Omega$. We put $B(x,\xi)=b_\xi(x,o)$ for $x\in Y\setminus\operatorname{int}\Omega$ and
+\[
+     B_1(x,\xi)=\inf_{v\in\partial\Omega}\big(d_{\Omega'}(x,v)+b_\xi(v,o)\big),\qquad B(x,\cdot)=p(B_1(x,\cdot))\qquad\text{for }x\in \Omega' .
+\]
+Such an extension is also used in \cite[\S2]{BI} and \cite[\S2]{Ruan}. For $v,v'\in\partial\Omega$ we have $d_{\Omega'}(v,v')+b_\xi(v',o)\ge d_Y(v,v')+b_\xi(v',o)\ge b_\xi(v,o)$. So $B_1(v,\xi)=b_\xi(v,o)$ on $\partial\Omega$. As in the proof of Lemma~\ref{vol:heights} we get $B_1(x,\xi)+B_1(x,\zeta)\ge-2(\xi|\zeta)_o$, so $B_1(x,\cdot)\in\Delta$. The function $b_\cdot(y,o)$ is equal to its own $*$, because for every $\xi$ there is a geodesic through $y$ with the end $\xi$. So $p$ does not change it, and the two definitions of $B$ agree on $\partial\Omega$. On $\Omega'$ the function $B(\cdot,\xi)$ has the Lipschitz constant one for $d_{\Omega'}$. So Lemma~\ref{vol:heights} holds, where in (i) the points are in the same part of $X$, and $\Gamma$ is trivial. All of the following uses only these properties, with these changes.
+
+\begin{itemize}
+\item We have $F(x)=x$, $W(x,\cdot)=0$, $D(x)=0$ and $a(x)=0$ for $x\in Y\setminus\operatorname{int}\Omega$. So $F$ is proper, and it has degree one modulo two, because almost every point outside of $\Omega\cup F(\Omega')$ has exactly one preimage. In particular $F$ is onto. The map $F$ and the functions $W(\cdot,\xi)$ are continuous on $X$ and Lipschitz on both parts, so they are locally Lipschitz for every smooth metric on $X$.
+\item Let $\#(y)\ge1$ be the number of preimages of $y\in Y$. The area formula on a large ball that contains $\Omega$ and $F(\Omega')$ gives
+\[
+     \vol\Omega+\int_Y(\#-1)dy=\int_{\Omega'}|\Jac F|dx\le\vol \Omega'-\int_{\Omega'}(cD-\eta a^2)dx .
+\]
+So if $\vol \Omega'\le\vol\Omega$, then \eqref{eq:vol_10} holds with integrals over $\Omega'$ and $Y$.
+\item Lemma~\ref{vol:poincare} and its proof hold for this $X$. No orientation is used there. By the coarea formula on $\partial\Omega$ the set $\{\psi=t\}\cap\partial\Omega$ has $(n-1)$-dimensional measure zero for almost all $t$, so the jump of the metric does not matter for the perimeters.
+\item At the end we integrate \eqref{eq:vol_13} over all $o\in Y$. All integrals are finite, because $D$, $a$ and $\#-1$ have compact support.
+\end{itemize}
+We get $a=0$, and then $\int_{\Omega'}D\,dx+\int_Y(\#-1)dy=0$. So $F$ has the Lipschitz constant one on $\Omega'$, $|\Jac F|=1$ almost everywhere on $\Omega'$ and $\#=1$ almost everywhere. If $F(x)\notin\Omega$ for a point $x$ in the interior of $\Omega'$, then a neighbourhood of $x$ has an image of positive measure outside of $\Omega$, and there $\#\ge2$. So $F(\Omega')\subset\Omega$, and since $\#\ge1$ we have $F(\Omega')=\Omega$. By Lemma~\ref{vol:isometry} $F$ is an isometry of the interior of $\Omega'$ onto an open subset of $\Omega$ of full measure. It is the identity on $\partial\Omega$. A point of the interior of $\Omega$ is the image of a point of $\Omega'$, which is not on $\partial \Omega'=\partial\Omega$. So $F:\Omega'\to\Omega$ is a bijection and an isometry of the interiors. In normal coordinates at the boundary one sees that it is smooth up to $\partial\Omega$. Then the volumes are equal. This proves Theorem~\ref{vol:filling}. \qed
+
+\paragraph{Remarks.}
+(a) Nothing about the geometry of $M$ or $\Omega'$ is used. The constants do not depend on them.
+
+(b) The manifold $N$ enters through \eqref{eq:vol_4}, \eqref{eq:vol_8}, the bound for $\nabla\lambda$, Lemma~\ref{vol:pairs} and Lemma~\ref{vol:angles}. The first two equations in \eqref{eq:vol_8} hold for every closed $N$ with $\sec_N\le-1$ and every constant $\lambda>0$. They are the reason why the error is quadratic.
+
+(c) The horospheres of $N$ depend in general only H\"older continuously on their centres. We never differentiate in the direction of the centre. Lemma~\ref{vol:angles}(b) has only the small error $\eta r$.
+
+(d) If $M$ is negatively curved and has the marked lengths of $N$, one can take Busemann functions of $X$ for $B(\cdot,\xi)$, and the other end of the geodesic through $x$ with the end $\xi$ is a partner of $\xi$, see \cite{WPI} and Section~\ref{sec:ent-heights}.
+
+(e) Without further hypotheses the conjecture of Burns and Katok stays open for $n\ge4$ and the conjecture of Croke, Dairbekov and Sharafutdinov for $n\ge3$.
+
+\section{Heights from geodesic-flow conjugacy and precompactness}\label{sec:ent-heights}
+
+Let $M,N$ be closed negatively curved manifolds with equal marked lengths and universal covers $X,Y$. There is a conjugacy $\Psi:SM\to SN$ of the geodesic flows in the class of the marking; it is a $C^1$ contact diffeomorphism by \cite[Theorem~1.2]{D} and smooth by \cite[Theorem~1.1]{WPS}. After a shift by a constant time it commutes with the reversal $v\mapsto -v$. We lift $\Psi$ to $SX\to SY$, write $\pi:SY\to Y$ for the foot projection, and set $P_x=\pi\Psi(S_xX)\subset Y$.
+
+
+Let $\Gamma=\pi_1(N)$ with boundary $\partial$. The marking identifies $\partial$ with the boundaries of $X$ and $Y$. On $Y$ put
+\[
+ b_\xi(y,y')=\lim_{z\to\xi}\big(d(y,z)-d(y',z)\big),\qquad
+ (\xi|\zeta)_y=\tfrac12\big(b_\xi(y,q)+b_\zeta(y,q)\big)\ge0,
+\]
+where $q$ is any point of the geodesic with the ends $\xi\ne\zeta$. The product is zero exactly if $y$ lies on this geodesic. On $X$ we write $\beta_\xi$ and
+$(\xi|\zeta)^M_x$. Let $\delta$ be a constant of hyperbolicity for $Y$, that is
+$\min\{(\xi|\zeta)_y,(\zeta|\eta)_y\}\le(\xi|\eta)_y+\delta$.
+For $v\in SX$ let $v_\pm$ be the ends of its geodesic. For $x\in X$, $y\in Y$ and $\xi\in\partial$ let $v\in S_xX$ be the vector with $v_+=\xi$ and put
+\[
+                      \Theta(x,y,\xi)=b_\xi(\pi\Psi(v),y) .
+\]
+This is the height over $y$ of the horosphere at $\xi$ that corresponds to $x$.
+
+\begin{lemma}\label{ent:heights}
+{\rm(a)} $\Theta(x,y,\xi)-\Theta(x',y',\xi)=\beta_\xi(x,x')-b_\xi(y,y')$.
+
+{\rm(b)} $\Theta(x,y,\xi)+\Theta(x,y,\zeta)=2(\xi|\zeta)^M_x-2(\xi|\zeta)_y$ for $\xi\ne\zeta$.
+
+{\rm(c)} $|\Theta(x,z,\zeta)|\le2\delta$ for all $z\in P_x$ and $\zeta\in\partial$. The diameter of $P_x$ is at most a constant that depends only on $\delta$.
+
+{\rm(d)} For $z\in P_x$ and $\xi\in\partial$ there is $\zeta\in\partial$ with $(\xi|\zeta)_z\le2\delta$ and
+$\Theta(x,z,\xi)-\Theta(x,z,\eta)\le2(\eta|\zeta)_z-2(\xi|\zeta)_z$ for all $\eta\ne\zeta$.
+\end{lemma}
+
+\begin{proof}
+(a) Let $v,v'$ be the vectors at $x,x'$ with the end $\xi$, let $\phi_t$ be the geodesic flow of $X$ and $t=\beta_\xi(x,x')$. The feet of $\phi_tv$ and $v'$ lie on one horosphere at $\xi$, so
+the distance of $\phi_{s+t}v$ and $\phi_sv'$ tends to zero as $s\to\infty$. Since $\Psi$ is uniformly continuous, the same holds for the images,
+and $b_\xi(\pi\Psi(v),\pi\Psi(v'))=t$. The claim follows from the cocycle rule for $b_\xi$.
+
+(b) Let $u$ be a unit tangent vector of the geodesic of $X$ from $\zeta$ to $\xi$, $q$ its foot and $z=\pi\Psi(u)=\pi\Psi(-u)$. Then
+$\Theta(q,z,\xi)=\Theta(q,z,\zeta)=0$, and $z$ lies on the geodesic of $Y$ from $\zeta$ to $\xi$. Add (a) for $\xi$ and for $\zeta$, with $(x',y')=(q,z)$.
+
+(c) Let $z=\pi\Psi(v)$ and $\zeta=u_+$ with $v,u\in S_xX$. We have $\Theta(x,z,v_\pm)=0$, so let $\zeta\ne v_\pm$. By (b)
+$\Theta(x,z,\zeta)=2(v_\pm|\zeta)^M_x-2(v_\pm|\zeta)_z\ge-2(v_\pm|\zeta)_z$ for both signs. As $(v_+|v_-)_z=0$, one of the two
+products is at most $\delta$. So $\Theta(x,z,\cdot)\ge-2\delta$. By (b) for the pair $u_\pm$ and $(u_+|u_-)^M_x=0$ we get
+$\Theta(x,z,u_+)+\Theta(x,z,u_-)=-2(u_+|u_-)_z\le0$. This proves the upper bound, and $(u_+|u_-)_z\le2\delta$. So $z$ has bounded distance from the geodesic of $\Psi(u)$. Since
+$b_{u_\pm}(\pi\Psi(u),z)=\Theta(x,z,u_\pm)$ is bounded, $z$ has bounded distance from the point $\pi\Psi(u)$.
+
+(d) Let $v\in S_xX$ with $v_+=\xi$ and $\zeta=v_-$. By (b) $\Theta(x,z,\xi)+\Theta(x,z,\zeta)=-2(\xi|\zeta)_z$ and
+$\Theta(x,z,\eta)+\Theta(x,z,\zeta)\ge-2(\eta|\zeta)_z$. The bound for $(\xi|\zeta)_z$ was shown in (c).
+\end{proof}
+
+The identities in parts~(a) and~(b) appear (with $b=-\Theta$) in Wu and Peng \cite[\S3 up to~(4)]{WPI} and \cite[\S3, (4)]{WPB}, and the diameter bound in~(c) corresponds to \cite[(6)]{WPI} for $\sec\le -1$. The lemma uses no bound for the curvature of $M$ and no upper bound for that of $N$. The functions $\Theta(x,o,\cdot)$ (for a fixed $o$), $x\in X$, are the points of $X$ in the space of M\"obius antipodal functions on the boundary studied by Biswas \cite{Bis}. In this language (a) says
+that $X$ is embedded there isometrically. Equal marked lengths mean equal cross ratios, so all $X$ lie in one such space.
+
+\section{Convergence of Busemann functions and conformal densities}\label{sec:ent-limits}
+
+We begin the proof of Theorem~\ref{ent:near}. Suppose it is false for $(N_0,g_0)$ and $\kappa$. Then there are metrics $g_i$ on $N_0$ with $-\kappa\le\sec_{g_i}<0$ that converge
+to $g_0$ uniformly, and closed negatively curved manifolds $M_i$ with the marked lengths of $g_i$, such that the marking is not induced by an isometry. We
+use an index $i$ for all objects that belong to $g_i$ and $M_i$, and $b^0$, $(\cdot|\cdot)^0$ for $g_0$. Let $Y$ be the universal cover of $N_0$ and $\Gamma=\pi_1(N_0)$. We scale $g_0$ so that its curvature lies between $-4$ and $-1$, and scale $g_i$ by the same factor, adjusting $\kappa$ accordingly. The metrics $g_i$ are
+bi-Lipschitz to $g_0$ with constants near one, so one constant $\delta$ serves for all $i$. Constants $c,C>0$ below do not depend on $i$, and $o(1)$ is for $i\to\infty$. We fix $o\in Y$.
+
+\begin{lemma}\label{ent:limits}
+{\rm(a)} $b^i_\xi(p,q)\to b^0_\xi(p,q)$ uniformly for $\xi\in\partial$ and $p,q$ in a compact set.
+
+{\rm(b)} $(\xi|\zeta)^i_p\to(\xi|\zeta)^0_p$ uniformly for $p$ in a compact set and $(\xi,\zeta)$ in a compact set of pairs of different points. If $p_i$ stays in a compact set and
+$(\xi_i|\zeta_i)^i_{p_i}\le C$, then a subsequence of $(\xi_i,\zeta_i)$ converges to a pair of different points.
+
+{\rm(c)} $\operatorname{vol}(N_0,g_i)\to\operatorname{vol}(N_0,g_0)$, and the entropies converge, $h_i\to h_0$. Let $\mu^i_y$, $y\in Y$, be the conformal density of $g_i$, that is the family of finite measures on $\partial$ with
+\begin{equation}\label{eq:ent_2}
+\mu^i_{\gamma y}=\gamma_*\mu^i_y,\qquad d\mu^i_y=e^{-h_ib^i_\xi(y,y')}d\mu^i_{y'},
+\end{equation}
+and $\mu^i_o(\partial)=1$. Then $\mu^i_y\to\mu^0_y$ weakly, uniformly for $y$ in a compact set, and $\mu^0_y$ is the image of the round probability on
+$S_yY$.
+\end{lemma}
+
+\begin{proof}
+(a) Let $\xi_i\to\xi$. The geodesic rays of $g_i$ from $q$ to $\xi_i$ are uniform quasigeodesics of $g_0$. By the Morse lemma, and since the distances converge uniformly on compact sets, they converge
+to the ray of $g_0$ from $q$ to $\xi$. Let $z^i_s$ be the point at distance $s$ on the ray for $g_i$. The function $s\mapsto d_i(p,z^i_s)-s$ is nonincreasing with
+limit $b^i_{\xi_i}(p,q)$. So $\limsup b^i_{\xi_i}(p,q)\le d_0(p,z_s)-s$ for every $s$, and $\limsup b^i_{\xi_i}(p,q)\le b^0_\xi(p,q)$. Exchange $p$ and $q$ for the lower bound.
+(b) The first claim follows from (a), since geodesics with converging different ends converge. The second one holds since the products for $g_i$ and $g_0$ are comparable up to
+fixed constants. (c) The first claim is clear from \eqref{eq:ent_1}. A weak limit of $\mu^i_o$ defines by (a) a conformal density for $g_0$ of dimension
+$h_0$. It is unique up to a factor for a closed manifold, and by symmetry it is the round one. The densities in \eqref{eq:ent_2} converge uniformly by (a).
+\end{proof}
+
+\section{The natural map for almost minimal entropy}\label{sec:ent-map}
+
+For $x\in X_i$ the measure
+\begin{equation}\label{eq:ent_3}
+\mu^{M_i}_x=e^{-h_i\Theta_i(x,y,\cdot)}\mu^i_y
+\end{equation}
+does not depend on $y$, and by Lemma~\ref{ent:heights}(a) these measures are a conformal density for $M_i$ of dimension $h_i$. This is the volume entropy of $M_i$, since the entropy is the exponential growth rate of the
+number of closed geodesics. Also $\operatorname{vol}(M_i)=\operatorname{vol}(N_0,g_i)$, since $\Psi_i$ preserves the contact form. Let $\bar\mu_x$ be $\mu_x^{M_i}$ divided by its mass, and $F_i(x)\in Y$ the unique minimum of
+$y\mapsto\int b^0_\xi(y,o)\,d\bar\mu_x(\xi)$. By \cite{BCG1,BCG2,RuanC} the map $F_i:X_i\to Y$ is of class $C^1$, equivariant, and
+\begin{equation}\label{eq:ent_4}
+|\operatorname{Jac}F_i|\le(h_i/h_0)^n .
+\end{equation}
+Here and below Jacobians, volumes and norms on $Y$ are for $g_0$. We recall the proof, since we need the case of almost equality. Let $\nu_\xi(y)=\nabla_yb^0_\xi(y,o)$ and
+$\sigma_\xi(x)=\nabla_x\beta^i_\xi(x,x')$. These are unit vectors. At $y=F_i(x)$ put
+\[
+  H=\int\nu\otimes\nu\,d\bar\mu_x,\quad H'=\int\sigma\otimes\sigma\,d\bar\mu_x,\quad
+  E=\int\nu\otimes\sigma\,d\bar\mu_x,\quad G=\int\operatorname{Hess}b^0_\xi\,d\bar\mu_x .
+\]
+Differentiation of $\int\nu_\xi(F_i(x))\,d\mu^{M_i}_x=0$ gives $G\,DF_i=h_iE$. The Hessian of $b^0_\xi$ is a fixed quadratic expression in $\nu_\xi$, so $G$ is a function of $H$. Now
+$|\det E|\le(\det H\det H')^{1/2}$, $\det H'\le n^{-n}$ as $\operatorname{tr}H'=1$, and
+\begin{equation}\label{eq:ent_5}
+(\det H)^{1/2}\le(\sqrt n/h_0)^n\det G,\quad\text{with equality only for }H=I/n .
+\end{equation}
+This is the algebraic part of \cite{BCG1,BCG2,RuanC} and needs $n\ge3$. For $H=I/n$ one has $G=(h_0/n)I$.
+
+\begin{lemma}\label{ent:bounds}
+{\rm(a)} $d(F_i(x),P_x)\le C$ and $|\Theta_i(x,F_i(x),\cdot)|\le C$ for all $x\in X_i$.
+
+{\rm(b)} $H\ge cI$, $G\ge cI$ and $|DF_i|\le C$ everywhere.
+
+{\rm(c)} For every $\eta>0$ there are $\rho>0$ and $i_0$ such that for $i\ge i_0$
+\[
+   |\operatorname{Jac}F_i(x)|\ge(1-\rho)(h_i/h_0)^n\quad\text{implies}\quad
+   \int_\partial|\sigma_\xi(x)-DF_i(x)^*\nu_\xi(F_i(x))|\,d\bar\mu_x(\xi)\le\eta .
+\]
+\end{lemma}
+
+\begin{proof}
+By equivariance we may assume in (a) that a point $z\in P_x$, and in (b) that $F_i(x)$, lies in a fixed compact set.
+
+(a) By \eqref{eq:ent_3} and Lemma~\ref{ent:heights}(c) $\bar\mu_x$ and $\mu^i_z$ have densities to each other between constants, and $\mu_z^i$ is close to the round measure at $z$. Let $d_0(y,z)=R$, and let
+$A_L$ be the set of all $\xi$ with $(\xi|y)^0_z>L$. Then $b^0_\xi(y,z)=R-2(\xi|y)^0_z\ge R-2L$ outside $A_L$, and it is at least $-R$ everywhere. If $L$ and $i$ are large, then $\bar\mu_x(A_L)\le1/4$ for all $y$. So
+$\int b^0_\xi(y,z)d\bar\mu_x\ge\frac34(R-2L)-\frac14R$, which is positive for $R>3L$, while the minimum of this integral over $y$ is at most zero. So $d_0(F_i(x),z)\le3L$. The second claim follows from Lemma~\ref{ent:heights}(a),(c).
+
+(b) By (a) the measure $\bar\mu_x$ is comparable to $\mu^i_y$ with $y=F_i(x)$, and this one is close to the round measure. So $H\ge cI$ and $I-H\ge cI$. Since the curvature of $g_0$ is at most $-1$,
+$\operatorname{Hess}b^0_\xi\ge I-\nu\otimes\nu$, and $G\ge I-H$. Finally $DF_i=h_iG^{-1}E$ and $|E|\le1$.
+
+(c) Otherwise there are points $x_i$ with $|\operatorname{Jac}F_i(x_i)|\to1$ for a subsequence and with the integral at least $\eta$. Identify $T_{x_i}X_i$ and $T_{F_i(x_i)}Y$ with $\mathbb R^n$ by isometries (and for $Y$, by isometries of the symmetric space, so that $G$ is a fixed continuous function of $H$, including for the Cayley plane). The four matrices stay
+in a compact set on which $H,G\ge cI$. For a limit we have equality everywhere in the chain above. So $H=H'=I/n$, $G=(h_0/n)I$ and $|\det E|=n^{-n}$. From $\langle Eu,a\rangle^2\le\langle Ha,a\rangle\langle H'u,u\rangle$ we see
+$|nE|\le1$, so $U=nE$ is an isometry, and $DF_i\to U$. Now $\int|\nu-U\sigma|^2d\bar\mu_x\to2-2\operatorname{tr}(EU^*)=0$, a contradiction.
+\end{proof}
+
+\section{Heights that forget the point}\label{sec:ent-constant}
+
+Put
+\[
+   W_i(x,\xi)=\Theta_i(x,o,\xi)-b^0_\xi(F_i(x),o),\qquad\text{so}\quad
+   \nabla_xW_i=\sigma_\xi(x)-DF_i(x)^*\nu_\xi(F_i(x)) .
+\]
+$W_i(\cdot,\xi)$ is of class $C^1$ and Lipschitz with constant $1+C$. The quotient $\bar F_i:M_i\to N_0$ of $F_i$ is a homotopy equivalence of closed manifolds, so it is onto. Let $\#(y)\ge1$ be the number of preimages of $y\in N_0$. For a lift
+$\tilde y\in Y$ the number of preimages under $F_i$ is the same, since $\bar F_i$ is an isomorphism on $\Gamma$, which acts freely. By \eqref{eq:ent_4}
+\begin{equation}\label{eq:ent_6}
+\operatorname{vol}(N_0,g_0)\le\int_{N_0}\#\,dy=\int_{M_i}|\operatorname{Jac}F_i|\,dx
+     \le(h_i/h_0)^n\operatorname{vol}(M_i)\to\operatorname{vol}(N_0,g_0),
+\end{equation}
+where the limit holds by $\operatorname{vol}(M_i)=\operatorname{vol}(N_0,g_i)$ and Lemma~\ref{ent:limits}(c). So $\int(\#-1)\,dy=o(1)$ and $\int_{M_i}\big((h_i/h_0)^n-|\operatorname{Jac}F_i|\big)dx=o(1)$. The function $x\mapsto\int_\partial|\nabla_xW_i(x,\xi)|\,d\bar\mu_x(\xi)$ is
+$\Gamma$-invariant and at most $1+C$. With Lemma~\ref{ent:bounds}(c) we get
+\begin{equation}\label{eq:ent_7}
+\int_{M_i}\int_\partial|\nabla_xW_i(x,\xi)|\,d\bar\mu_x(\xi)\,dx=o(1).
+\end{equation}
+
+Fix $R$, let $B_R$ be the ball of radius $R$ about $o$ in $(Y,g_0)$ and $D_R=F_i^{-1}(B_R)\subset X_i$. For each $x\in X_i$ at most $C_R$ of the points $\gamma x$, $\gamma\in\Gamma$, lie in $D_R$, because
+$\gamma F_i(x)\in B_R$ for these. So the integral of a nonnegative $\Gamma$-invariant function over $D_R$ is at most $C_R$ times its integral over $M_i$. For $x\in D_R$ the function $\Theta_i(x,o,\cdot)$ is bounded by a constant $C_R$, by Lemma~\ref{ent:bounds}(a). So $\mu_o^i\le C_R\,\bar\mu_x$ by \eqref{eq:ent_3}, and \eqref{eq:ent_7} gives
+\begin{equation}\label{eq:ent_8}
+\int_\partial\int_{D_R}|\nabla_xW_i(x,\xi)|\,dx\,d\mu^i_o(\xi)=o(1).
+\end{equation}
+The map $F_i:X_i\to Y$ is proper, as the lift of a homotopy equivalence, and has degree $\pm1$. We orient $X_i$ and $Y$ such that the degree is one. Put
+\[
+      w_\xi(y)=\sum_{F_i(x)=y}\operatorname{sgn}(\operatorname{Jac}F_i(x))\,W_i(x,\xi)
+\]
+for almost all $y\in B_R$. For a smooth vector field $V$ with compact support in $B_R$ and the $(n-1)$-form $\omega=\iota_V\mathrm{vol}$ the area formula and Stokes' theorem give
+\[
+  \int w_\xi\operatorname{div}V\,dy=\int_{X_i}W_i(x,\xi)\,F_i^*d\omega=-\int_{D_R}d_xW_i\wedge F_i^*\omega .
+\]
+(For the map $F_i$ of class $C^1$ the form $F_i^*\omega$ has the weak differential $F_i^*d\omega$.)
+So $w_\xi$ has bounded variation on $B_R$, with total variation at most $C\int_{D_R}|\nabla_xW_i(x,\xi)|dx$. By the Poincar\'e inequality on the ball $B_R$ of the fixed manifold $Y$, and \eqref{eq:ent_8},
+\begin{equation}\label{eq:ent_9}
+\int_\partial\int_{B_R}\int_{B_R}|w_\xi(y)-w_\xi(y')|\,dy\,dy'\,d\mu^i_o(\xi)=o(1).
+\end{equation}
+
+\begin{lemma}\label{ent:constant}
+$\displaystyle\sup_{x_1,x_2\in D_{R-1}}\int_\partial|W_i(x_1,\xi)-W_i(x_2,\xi)|\,d\mu^i_o(\xi)=o(1)$ for every $R>1$.
+\end{lemma}
+
+\begin{proof}
+Let $r>0$ be small, so that $F_i(B(x,r))\subset B_R$ for $x\in D_{R-1}$. Since $\sec_{M_i}\le0$, the ball $B(x,r)\subset X_i$ has volume at least $\omega_nr^n$, where $\omega_n$ is the volume of the Euclidean unit ball. By \eqref{eq:ent_6} and the area formula
+\[
+  \operatorname{vol}F_i(B(x,r))\ge\int_{B(x,r)}|\operatorname{Jac}F_i|\,dx-\int_{B_R}(\#-1)\,dy\ge(h_i/h_0)^n\omega_nr^n-o(1).
+\]
+So for large $i$ the sets $F_i(B(x_1,r))$ and $F_i(B(x_2,r))$ have volume at least $\frac12\omega_nr^n$ each. The set of all $y\in B_R$ with $\#(y)\ne1$ has volume $o(1)$. By \eqref{eq:ent_9} there are $y_j\in F_i(B(x_j,r))$
+with only one preimage $x_j'$, which then lies in $B(x_j,r)$, and with $\int|w_\xi(y_1)-w_\xi(y_2)|d\mu^i_o=o(1)$. This $o(1)$ depends on $r$ and $R$ but not on $x_1,x_2$. For almost all points with one preimage the sign is $+1$, because the degree is one. So we may take $w_\xi(y_j)=W_i(x_j',\xi)$. Hence the integral
+in the lemma is at most $2(1+C)r+o(1)$. Let $i\to\infty$ and then $r\to0$.
+\end{proof}
+
+\section{Vanishing of the heights and proofs of Theorems~\ref{ent:near} and~\ref{ent:entropy}}\label{sec:ent-end}
+
+Take any $x_i\in X_i$. We show that
+\begin{equation}\label{eq:ent_10}
+\sup_\xi|\Theta_i(x_i,F_i(x_i),\xi)|\to0,\qquad\operatorname{diam}P_{x_i}\to0 .
+\end{equation}
+It is enough to find a subsequence of any given subsequence. By equivariance we may assume that $p_i=F_i(x_i)$ lies in a compact set.
+
+\paragraph{Equicontinuity.} The functions $W_i(x_i,\cdot)$ on $\partial$ are bounded and equicontinuous. For $b^0_\xi(p_i,o)$ this is clear. Let $z_i\in P_{x_i}$. By Lemma~\ref{ent:bounds}(a) the $z_i$ stay in a compact set, and
+$\Theta_i(x_i,o,\xi)=\Theta_i(x_i,z_i,\xi)+b^i_\xi(z_i,o)$. The last term is equicontinuous by Lemma~\ref{ent:limits}(a). Suppose that $\xi_i$ and $\eta_i$ have the same limit $\xi$ and
+$\Theta_i(x_i,z_i,\xi_i)-\Theta_i(x_i,z_i,\eta_i)\ge c>0$. Let $\zeta_i$ be the point of Lemma~\ref{ent:heights}(d) for $\xi_i$. By Lemma~\ref{ent:limits}(b) a subsequence of $\zeta_i$ converges to a point $\zeta\ne\xi$, and
+$(\eta_i|\zeta_i)^i_{z_i}-(\xi_i|\zeta_i)^i_{z_i}\to0$. This contradicts Lemma~\ref{ent:heights}(d).
+
+\paragraph{Invariance.} So for a subsequence $W_i(x_i,\cdot)\to W$ uniformly, with $W$ continuous. Let $\gamma\in\Gamma$. By equivariance and Lemma~\ref{ent:heights}(a)
+\[
+  W_i(\gamma x_i,\gamma\xi)=W_i(x_i,\xi)+(b^i_\xi-b^0_\xi)(o,\gamma^{-1}o)=W_i(x_i,\xi)+o(1)
+\]
+uniformly in $\xi$. By Lemma~\ref{ent:constant}, with $R$ so large that $p_i$ and $\gamma p_i$ lie in $B_{R-1}$, the functions $W_i(\gamma x_i,\cdot)$ and $W_i(x_i,\cdot)$ have distance $o(1)$ in
+$L^1(\mu^i_o)$. In the limit $\int|W(\gamma^{-1}\xi)-W(\xi)|\,d\mu^0_o=0$. As $W$ is continuous and $\mu^0_o$ has full support, $W$ is
+$\Gamma$-invariant. Every orbit of $\Gamma$ on $\partial$ is dense, so $W=c$ is constant.
+
+\paragraph{The constant.} By Lemma~\ref{ent:limits}(a) $\Theta_i(x_i,p_i,\xi)=W_i(x_i,\xi)+(b^0_\xi-b^i_\xi)(p_i,o)\to c$ uniformly in $\xi$. For $v\in S_{x_i}X_i$ Lemma~\ref{ent:heights}(b) gives
+$2c+o(1)=-2(v_+|v_-)^i_{p_i}\le0$. For the ends $\xi,\zeta$ of a geodesic of $g_i$ through $p_i$ it gives $2c+o(1)=2(\xi|\zeta)^{M_i}_{x_i}\ge0$. So $c=0$.
+
+\paragraph{The feet.} Now $(v_+|v_-)^i_{p_i}\to0$ uniformly for $v\in S_{x_i}X_i$. By Lemma~\ref{ent:limits}(b), and since $(\xi|\zeta)^0_p=0$ only for $p$ on the geodesic, the distance of $p_i$ from
+the geodesic of $\Psi_i(v)$ tends to zero uniformly in $v$. The foot $z=\pi\Psi_i(v)$ lies on this geodesic and $b^i_{v_+}(z,p_i)=\Theta_i(x_i,p_i,v_+)\to0$. So $z$ is close to $p_i$, uniformly in $v$. This proves \eqref{eq:ent_10}.
+
+\subsection*{Proofs of Theorem~\ref{ent:near}, Corollary~\ref{ent:c2cor}, and Theorem~\ref{ent:entropy}}
+
+\paragraph{Theorem~\ref{ent:near}.} The points $x_i$ in \eqref{eq:ent_10} were arbitrary. So $\sup_x\operatorname{diam}P_x\to0$ for $i\to\infty$, and for large $i$ this is less than
+$c_n/\sqrt\kappa$. By Theorem~\ref{diam:size} the marking is induced by an isometry of $M_i$ and $(N_0,g_i)$. This is a contradiction. \qed
+
+\paragraph{Corollary~\ref{ent:c2cor}.} Let $g$ be $C^2$ close to $g_0$. Then $g$ is $C^0$ close to $g_0$ and $\sec_g$ is close to $\sec_{g_0}$, so it lies in $[-5,-\frac12]$ after the scaling above. Take $\kappa=5$. \qed
+
+\paragraph{Theorem~\ref{ent:entropy}.} Suppose there are closed negatively curved manifolds $N_i$ with the two properties for $\varepsilon_i\to0$ that are not rigid. Scale them to $h(N_i)=h(N_0)=h_0$. Then $\operatorname{vol}(N_i)\to\operatorname{vol}(N_0)$ and
+$-\kappa h_0^2\le\sec_{N_i}<0$. Since $n\ge4$, the diameter of a closed manifold with $-1\le\sec<0$ is at most a function of $n$ and the volume, by a theorem of Gromov \cite{Gr}. So the diameters of the $N_i$ are bounded. Their volumes converge to a positive number, so their injectivity radii are bounded below by Cheeger's theorem.
+By the compactness theorem of Cheeger and Gromov, see \cite{Pe}, there are a closed manifold $N_\infty$ with a metric $g_\infty$ of class $C^{1,\alpha}$ and, for a subsequence, smooth diffeomorphisms $f_i:N_\infty\to N_i$ such that the metrics $g_i'=f_i^*g_{N_i}$ converge to $g_\infty$ in $C^{1}$. The outer automorphism group of $\Gamma$ is finite, since $n\ge3$. So for a subsequence all $f_i$ induce the same identification of $\pi_1(N_\infty)$ with $\Gamma$, up to conjugacy.
+
+\emph{A limit of the natural maps.} Let $F_i:(N_\infty,g_i')\to(N_0,g_0)$ be the natural maps. The metrics $g_i'$ are uniformly bi-Lipschitz to each other. So their universal covers are uniformly hyperbolic and uniformly quasi-isometric to $Y$, and Sullivan's shadow lemma holds for their conformal densities with uniform constants, see Coornaert \cite{Co} for hyperbolic spaces. The constants depend only on the hyperbolicity, the diameter of the quotient and bounds for the entropy. So every weak limit of these measures, normalized at points of a compact set, has no atoms (by equivariance the total mass on any $\Gamma$-orbit is bounded) and full support. It follows as in the proof of Lemma~\ref{ent:bounds}(a),(b) that the lifts of $F_i$ have bounded distance from a fixed equivariant quasi-isometry, that
+$H\ge cI$ and $G\ge cI$, and that $|DF_i|\le C$. The first part of the proof of Lemma~\ref{ent:bounds}(c) does not use the heights. It shows that $DF_i$ is close to an isometry where $|\operatorname{Jac}F_i|$ is close to one. By \eqref{eq:ent_6} for the maps $F_i$ this holds outside of sets with volume $o(1)$. A subsequence of $F_i$ converges uniformly to a map $F:N_\infty\to N_0$. We compare $F$ along a curve with the mean of $F_i$ over a family of parallel curves in a chart, and see that $F$ has Lipschitz constant one for the metrics $g_\infty$ and $g_0$. It is a homotopy equivalence, and $\operatorname{vol}(N_\infty,g_\infty)=\operatorname{vol}(N_0,g_0)$.
+
+\emph{$F$ is an isometry.} The argument is that of \cite{BBCG}. Since $F$ is onto, does not increase volumes and the volumes are equal, $\operatorname{vol}F(A)=\operatorname{vol}A$ for all open sets $A$, and images of disjoint sets are disjoint up to sets of measure zero. Let $p,q\in N_\infty$ have the small distance $2r$. The balls $B(p,r)$ and $B(q,r)$ are
+disjoint, and all balls of radius $r$ in both manifolds have volume $(1+o(1))\omega_nr^n$ as $r\to0$, uniformly. Their images lie in the balls of radius $r$ about $F(p)$ and $F(q)$. So these two balls have an intersection of volume $o(r^n)$, and
+$d(F(p),F(q))\ge(1-o(1))2r$. Hence $F$ is locally injective, so it is a covering and a homeomorphism, and $F$ and $F^{-1}$ preserve the length of curves. So $F$ is an isometry of metric spaces. An isometry between Riemannian metrics of class $C^\alpha$ is a diffeomorphism of class
+$C^{1}$ \cite{Ta}.
+
+\emph{Conclusion.} Let $\varphi:N_0\to N_\infty$ be a smooth diffeomorphism that is $C^1$ close to $F^{-1}$. Then $\varphi^*g_i'$ satisfies \eqref{eq:ent_1} for large $i$, with an $\varepsilon$ that is as small as we want if $\varphi$ is close enough to $F^{-1}$, and with the curvature bound $\kappa h_0^2$. By Theorem~\ref{ent:near} it is rigid. So $N_i$ is rigid, a contradiction. \qed
+
+\subsection*{Proof of Proposition~\ref{ent:compact}}
+
+Proposition~\ref{ent:compact} follows from the work of Biswas \cite{Bis} (where Lemma~2.7 gives properness of the space of M\"obius antipodal functions, Proposition~5.10 gives the isometric embedding of $X$, and Theorem~1.4 gives $7\delta$-density of the image and hence cocompactness of the $\Gamma$-action). We include the short direct proof from Lemma~\ref{ent:heights}.
+
+\begin{proof}[Proof of Proposition~\ref{ent:compact}]
+Fix $o\in Y$. By Lemma~\ref{ent:heights}(a) with $y=y'=o$ and $\sup_\xi|\beta_\xi(x,x')|=d(x,x')$ the map $x\mapsto\Theta(x,o,\cdot)$ embeds $X$ isometrically into the space $C(\partial)$ with the supremum norm. It is equivariant for the action
+$(\gamma f)(\gamma\xi)=f(\xi)+b_\xi(o,\gamma^{-1}o)$ of $\Gamma$ on $C(\partial)$ by isometries, which depends only on $N$. By Lemma~\ref{ent:heights}(c),(d) the image lies in the set $\mathcal F$ of all functions $f$ such that for some $z\in Y$ the function $f-b_\xi(z,o)$ is bounded by
+$2\delta$ and has the property in (d). For $z$ in a compact set these functions are bounded and equicontinuous, as in the equicontinuity paragraph above. So the closure of $\mathcal F$ is a proper metric space with a cocompact action of $\Gamma$. The images of all $X$ are closed invariant subsets of it that meet a fixed compact set.
+Closed subsets of a proper space that meet a fixed compact set form a compact family for the convergence on bounded sets.
+\end{proof}
+
+Up to isometries in the class of the marking there are at most countably many such $M$. This follows from the local theorem of Guillarmou and Lefeuvre \cite{GL}. The metrics on a given closed manifold form a separable metric space for the $C^\infty$ topology, each negatively curved metric has a neighbourhood that contains no other class with the same marked length spectrum, and there are countably many closed manifolds up to diffeomorphism, each with countably many markings (and the homotopy class of the isometry is fixed by the marking; see \cite[\S4.1]{GL}). If one fixes $\kappa$ and asks for
+$-\kappa\le\sec_M\le-1$, there are finitely many in dimension $n\ge4$ \cite[Theorem~18.1]{GoelE} (where the diameter parameter $D$ is the diameter of any one member of the family). We do not know whether the number is finite without a bound for the curvature. A limit of such universal covers is a $\operatorname{CAT}(0)$ space, and it could contain flat strips.
+
+\paragraph{Remarks.}
+(a) The number $\kappa$ is used in Theorem~\ref{ent:near} only at the end. Without it the proof gives the following. Let $g$ be negatively curved and $C^0$ close to $g_0$. Then for every $M$ with the marked lengths of $g$ the conjugacy sends each sphere $S_xX$ to vectors
+whose feet lie in a small ball.
+
+(b) The manifold $M$ enters only through the conjugacy $\Psi$, the contraction of its flow along horospheres, the conformal density, and through $\sec_M\le0$ in the lower bound for the volume of small balls and in Theorem~\ref{diam:size}.
+
+(c) The locally symmetric metric is used for a map with Jacobian at most one, and for the fact that almost equality makes the map almost an isometry. For another target with such a map the same argument should give a neighbourhood.
+
+\section{Minimax heights on large spheres}\label{sec:diam-heights}
+
+We now prove Theorem~\ref{diam:size}. Let $M,N$ be as in Theorem~\ref{diam:size}, with universal covers $X,Y$ and lifted smooth strict contact conjugacy $h:SX\to SY$ commuting with reversal.
+
+
+Let $\phi_t,\psi_t$ be the geodesic flows, lifted to $SX,SY$. For
+$v\in S_xX$ write $(y_t(v),w_t(v))=\psi_th(v)$. So
+$P_x=\{y_0(v)\}$. As $h$ is contact, the derivative of $y_t$ in
+$v\in S_xX$ at fixed $x$ is orthogonal to $w_t$. The lift of $h$ commutes
+with reversal. In fact the two sides differ by a deck
+transformation with square one, and $\pi_1(N)$ has no torsion. So
+$y_0(-v)=y_0(v)$ and $w_0(-v)=-w_0(v)$. For
+$o\in Y$ and a unit vector $s\in T_oY$ put
+\[
+              \Phi_{o,s}(y)=\langle s,\log_oy\rangle .
+\]
+The map $\log_o$ does not increase distances since
+$\sec_N\le0$. We select a critical value of
+$v\mapsto\Phi_{o,s}(y_0(v))$ on $S_xX$.
+
+\paragraph{Large spheres.}
+There is $T_0$ such that $v\mapsto y_T(v)$ is an immersion of
+$S_xX$ for all $x$ and $|T|\ge T_0$. Let $\xi$ be a unit vector
+tangent to $S_xX$. Since $\sec_M\le0$, the Jacobi field of $\xi$
+has length at least $|T|$ at time $T$. By compactness $dh$ and
+$dh^{-1}$ are bounded, so $|d\psi_Tdh\,\xi|\ge c|T|$ with $c>0$.
+Suppose that the normal Jacobi field $J$ of $dh\,\xi$ in $Y$
+vanishes at $T$. Then $|J'(T)|\ge c|T|$, and by
+$\sec_N\le0$ we get $|J(0)|\ge|T||J'(T)|\ge cT^2$. This is
+impossible for large $|T|$ since $|J(0)|\le\|dh\|$.
+
+Fix $x,o,s$ and $A$ with $d(o,y_0(v))<A$ for all $v$. For large
+$T$ the direction at $y_T(v)$ away from $o$ differs from
+$w_T(v)$ by $O(A/T)$, by comparison with a Euclidean triangle.
+In the frame that is parallel along radii from $o$, the map
+$v\mapsto w_T(v)$ to the unit sphere has degree $\pm1$, because
+$\psi_Th$ is a homeomorphism of the unit bundles over
+contractible spaces. So
+$v\mapsto\log_oy_T(v)/|\log_oy_T(v)|$ has degree $\pm1$ and is
+onto.
+
+\paragraph{The minimax.}
+Let $l=d(o,y)$, $\theta=\log_oy/l$ and
+$\Psi(y)=F(l)\langle s,\theta\rangle$, where we choose a smooth $F$ with $F(l)=l$ for
+$l\le A$, $0<F'\le1$, and $F'=O(e^{-2\sqrt\kappa\,l})$ at
+infinity, with $F_\infty>A$. Then $\Psi=\Phi_{o,s}$ for $l\le A$
+and $d\Psi$ has no zeros. On the compact manifold
+\[
+  \mathcal Z_T=\{(v,e):v\in S_xX,\ e\in S_{y_T(v)}Y\}\quad\text{put}
+  \quad G_T(v,e)=\Psi(\exp_{y_T(v)}(Te)).
+\]
+Let $c_T$ be the infimum of $\max G_T$ over the images of all
+continuous maps $S_xX\to\mathcal Z_T$ homotopic to the graph
+$v\mapsto(v,-w_T(v))$. It is a critical value by the usual
+deformation along the gradient. On the graph
+$G_T(v,-w_T(v))=\Psi(y_0(v))\le A$, so $c_T\le A$. For the lower
+bound, every competing map covers all $v$ by degree. Choose $v$
+with $y_T(v)=\exp_o(as)$, where $a\ge T-A$. Every point $y$ at
+distance $T$ from it has $\Phi_{o,s}(y)\ge a-T\ge-A$, hence
+$\Psi(y)\ge-A$. So $|c_T|\le A$.
+
+Let $(v,e)$ be a critical point at the level $c_T$ and
+$y=\exp_{y_T(v)}(Te)$. Stationarity in $e$ makes $\nabla\Psi(y)$
+parallel to the segment from $y_T(v)$ to $y$. Stationarity in
+$v$ then makes $e$ normal to the immersed sphere $y_T(S_xX)$ by
+the first variation of length. So $e=\pm w_T(v)$ and $y$ is
+$y_0(v)$ or $y_{2T}(v)$. The second case is impossible for large
+$T$. There $l\ge2T-A$, so $|\langle s,\theta\rangle|\le A/F(l)$
+stays away from one. By $\sec_N\ge-\kappa$ the part of
+$\nabla\Psi$ orthogonal to the radius has length at least
+$F(l)\sqrt{1-\langle s,\theta\rangle^2}\,\sqrt\kappa/\sinh(\sqrt\kappa\,l)$,
+and the radial part is $O(e^{-2\sqrt\kappa\,l})$. So
+$\nabla\Psi(y)$ is nearly orthogonal to the radius. But the
+segment has direction $w_{2T}(v)$, which is nearly radial. We
+have shown, for large $T$,
+\begin{equation}\label{eq:diam_2}
+c_T=\Phi_{o,s}(y_0(v)),\qquad
+             w_0(v)\ \text{parallel to }\nabla\Phi_{o,s}(y_0(v))
+                                          \quad\text{for some }v.
+\end{equation}
+
+\paragraph{Independence of the choices.}
+The number $c_T$ is continuous in $T$, since the graphs and the
+functions $G_T$ vary continuously in a trivialization of the
+manifolds $\mathcal Z_T$. By \eqref{eq:diam_2} it is a critical value of the
+smooth function $v\mapsto\Phi_{o,s}(y_0(v))$, because
+$dy_0\perp w_0$. By Sard's theorem these values have measure
+zero. So $c_T$ is constant for large $T$. The same argument along
+the linear path between two functions $F$, with the smaller of
+their two numbers $A$, shows that $c_T$ does not depend on $F$
+and $A$. We get a
+function $c(x,o,s)$, invariant under the simultaneous action of
+the fundamental group. It is locally Lipschitz, since locally
+one $A,F,T$ serves all parameters.
+
+\section{The height centre and proof of Theorem~\ref{diam:size}}\label{sec:diam-centre}
+
+Put $K(o,y)=\operatorname{Hess}_o\big(\tfrac12d(o,y)^2\big)-I$. It
+is nonnegative since $\sec_N\le0$. Let $ds$ be round probability
+on the unit sphere of $T_oY$ and define
+\[
+             \mathcal H(x,o)=n\int c(x,o,s)\,s\,ds\in T_oY .
+\]
+
+\paragraph{Derivatives.}
+Fix $x,o$. We may take $w_0(v)$ in \eqref{eq:diam_2} to be a positive multiple
+of $\nabla\Phi_{o,s}(y_0(v))$, by reversal. Let $L_y$ be the
+derivative of $\log_o$ at $y$, so $\nabla\Phi_{o,s}(y)=L_y^*s$
+and
+\[
+         s=\frac{(L_{y_0(v)}^*)^{-1}w_0(v)}{|(L_{y_0(v)}^*)^{-1}w_0(v)|} .
+\]
+For almost every $s$ this is a regular value of the map
+$v\mapsto s$ of spheres. Then there are finitely many solutions
+$v$, and they depend smoothly on all parameters nearby. At a
+solution the height $\langle s,\log_oy_0(v)\rangle$ has
+derivative zero in $v$. So its spherical gradient in $s$ is
+$\log_oy_0(v)$ minus its component along $s$. If two solutions
+have equal height and equal spherical gradient, then their feet
+agree, hence also their velocities, and they coincide. So
+heights of different solutions agree only on a set of $s$ of
+measure zero. For almost every $s$ the continuous function $c$
+therefore follows a single smooth solution $v_s$ near $(x,o,s)$.
+Write $p_s=y_0(v_s)\in P_x$ and $q_s=\nabla\Phi_{o,s}(p_s)$. Since
+the derivative in $v$ vanishes and $h$ is strict contact,
+\begin{equation}\label{eq:diam_3}
+d_xc=|q_s|\langle v_s,\cdot\rangle,\quad|q_s|\le1,\qquad
+   \nabla_oc=-(I+K(o,p_s))s,\qquad
+   \nabla_sc+c\,s=\log_op_s .
+\end{equation}
+In the second formula $s$ moves by parallel transport. Dominated
+convergence shows that $\mathcal H$ is of class $C^1$. As
+$\int\nabla_sc\,ds=(n-1)\int c\,s\,ds$, we get
+\begin{equation}\label{eq:diam_4}
+\mathcal H=\int\log_op_s\,ds,\qquad
+  D_x\mathcal H=n\int|q_s|\,s\otimes v_s^\flat\,ds,\qquad
+  -\nabla_o\mathcal H=I+E,
+\end{equation}
+\begin{equation}\label{eq:diam_5}
+E=n\int s\otimes(K(o,p_s)s)^\flat\,ds .
+\end{equation}
+The sum of the singular values of $D_x\mathcal H$ is at most $n$.
+So $|\det D_x\mathcal H|\le1$, with equality only if
+$D_x\mathcal H$ is a linear isometry.
+
+\paragraph{Zeros.}
+Fix $x$ and $y_*\in P_x$. By \eqref{eq:diam_4} and the contraction of $\log_o$
+we have $|\mathcal H(x,o)-\log_oy_*|\le\operatorname{diam}P_x$.
+So $\mathcal H(x,\cdot)$ points inward on large spheres about
+$y_*$ and has a zero. All its zeros have distance at most
+$\operatorname{diam}P_x$ from $y_*$.
+
+\paragraph{A second moment at a zero.}
+Let $o$ be a zero of $\mathcal H(x,\cdot)$ and $K_s=K(o,p_s)$,
+$r_s=d(o,p_s)$. By Hessian comparison with curvature $-\kappa$,
+\[
+ 0\le K_s\le J(\kappa r_s^2)I,\qquad
+            J(u)=\sqrt u\coth\sqrt u-1,\quad J(0)=0 .
+\]
+The function $J$ is increasing and concave, because $1+J(u)$ is
+the minimum of $\int_0^1(f'^2+uf^2)\,dt$ over functions with
+$f(0)=0$, $f(1)=1$, an infimum of affine functions of $u$. For
+a unit vector $e\in T_oY$ put $W(s)=n\langle s,e\rangle^2$. Then
+$\int W\,ds=1$ and $\int W^2ds=\frac{3n}{n+2}=:b$. We claim that,
+with $\Delta=\operatorname{diam}P_x$,
+\begin{equation}\label{eq:diam_6}
+\int W r_s^2\,ds\le\frac{b}{1+b}\Delta^2
+                       =\frac{3n}{4n+2}\Delta^2 .
+\end{equation}
+Let $y\in P_x$ have the largest distance $R$ from $o$, and
+$m=\int r_s^2ds$. Since $\int\log_op_s\,ds=0$ and $\log_o$
+contracts,
+\[
+   \Delta^2\ge\int|\log_oy-\log_op_s|^2ds=R^2+m .
+\]
+The left side of \eqref{eq:diam_6} is at most $R^2$. By Cauchy--Schwarz it is
+also at most $\sqrt{b\int r_s^4ds}\le\sqrt{bR^2m}
+\le\sqrt{bR^2(\Delta^2-R^2)}$. For $R^2\le b\Delta^2/(1+b)$ use the
+first bound. For larger $R^2$ use the second one, which then
+decreases in $R^2$, since $b\ge1$. This proves \eqref{eq:diam_6}.
+
+Let $n\ge5$. By Jensen's inequality for the probability $W\,ds$ and
+\eqref{eq:diam_6}, \eqref{eq:diam_1},
+\begin{equation}\label{eq:diam_7}
+n\int J(\kappa r_s^2)\langle s,e\rangle^2ds
+     \le J\Big(\kappa\frac{3n}{4n+2}\Delta^2\Big)=:\lambda
+     <J(t_n^2)=\frac{2\sqrt{n-1}}{n-\sqrt{n-1}}=:\lambda_* .
+\end{equation}
+
+\paragraph{The determinant.}
+We show that
+\begin{equation}\label{eq:diam_8}
+\det(I+E)\ge1
+\end{equation}
+with equality only for $E=0$. First let $n\ge5$ and use \eqref{eq:diam_7}. If $\lambda=0$, then $\Delta=0$ and
+$E=0$. Let $\lambda>0$ and $D=\frac12(E+E^*)$. The Hilbert--Schmidt
+pairing of $D$ with $E$ and Cauchy--Schwarz for the forms
+$K_s\ge0$ give
+\[
+ \|D\|^2=n\int\langle K_ss,Ds\rangle ds
+   \le\Big(n\int\langle K_ss,s\rangle ds\Big)^{1/2}
+      \Big(n\int\langle K_sDs,Ds\rangle ds\Big)^{1/2}
+   \le(\operatorname{tr}D)^{1/2}(\lambda\|D\|^2)^{1/2} .
+\]
+For the last step apply \eqref{eq:diam_7} to the eigenvectors of $D$, that is
+$n\int J(\kappa r_s^2)|Ds|^2ds
+=\operatorname{tr}\big(D^2n\int J(\kappa r_s^2)s\otimes s^\flat ds\big)
+\le\lambda\|D\|^2$. Hence
+\begin{equation}\label{eq:diam_9}
+\|D\|^2\le\lambda\operatorname{tr}D .
+\end{equation}
+Write the eigenvalues of $I+D$ as $\frac\lambda2(a-q_i)$ with
+$a=1+2/\lambda$. Then \eqref{eq:diam_9} says $\sum q_i^2\le n$. By \eqref{eq:diam_7}
+\[
+                  a>1+2/\lambda_*=\frac n{\sqrt{n-1}}>\sqrt n ,
+\]
+so all $a-q_i$ are positive. We claim that $\prod(a-q_i)$ is
+smallest exactly at $q_1=\dots=q_n=1$. At a minimum $q_i\ge0$ and
+$\sum q_i^2=n$ by monotonicity. By the method of Lagrange
+$q_i(a-q_i)$ is the same positive number for all $i$. So the
+$q_i$ take at most two values $b_1,b_2$, and if there are two,
+with multiplicities $j$ and $n-j$, then $b_1+b_2=a$ and
+\[
+ a\le\Big(jb_1^2+(n-j)b_2^2\Big)^{1/2}
+          \Big(\frac1j+\frac1{n-j}\Big)^{1/2}
+   =\frac n{\sqrt{j(n-j)}}\le\frac n{\sqrt{n-1}},
+\]
+a contradiction. Thus
+$\det(I+D)\ge\big(\frac\lambda2(a-1)\big)^n=1$. A positive definite
+symmetric matrix plus a skew one has determinant at least that
+of the symmetric one. So \eqref{eq:diam_8} holds. Equality gives $D=0$, hence
+$n\int\langle K_ss,s\rangle ds=\operatorname{tr}D=0$. Then $K_ss=0$
+for almost all $s$ and $E=0$.
+
+Now let $n=4$ and $a_*=50/21$. By \cite[Theorem~32.1, (3)]{GoelBL},
+a statement about matrices, \eqref{eq:diam_8} with its equality case holds if
+\begin{equation}\label{eq:diam_10}
+\int V J(\kappa r_s^2)\,ds<a_*\qquad\text{for every measurable }
+        0\le V\le a_*\text{ with }\int V\,ds=1 .
+\end{equation}
+The vectors $\log_op_s$ have mean zero and lie in a set of diameter
+at most $\Delta$. So \cite[Theorem~34.1, (1)]{GoelBL}, with
+$(1-1/a_*)^2=(29/50)^2$ there, gives
+$\int Vr_s^2\,ds\le0.58525\,\Delta^2$. By Jensen's inequality and
+\eqref{eq:diam_1} the left side of \eqref{eq:diam_10} is at most
+$J(0.58525\,\kappa\Delta^2)\le J((3.367)^2)$, because
+$0.58525\,(4.4)^2<(3.367)^2$. Finally
+$3.367\coth(3.367)-1<2.376<a_*$. This proves \eqref{eq:diam_10}. Equality in
+\eqref{eq:diam_8} again gives $K_ss=0$ for almost all $s$, by
+$\operatorname{tr}E=n\int\langle K_ss,s\rangle ds$.
+
+\paragraph{End of the proof.}
+By \eqref{eq:diam_4} and \eqref{eq:diam_8} all zeros of $-\mathcal H(x,\cdot)$ are
+nondegenerate of local degree one. The total degree in a large
+ball is one, since the field points outward. So there is exactly
+one zero $o(x)$. It is equivariant and of class $C^1$, and
+\[
+       |\det do(x)|=\frac{|\det D_x\mathcal H|}{\det(I+E)}\le1 .
+\]
+The map $x\mapsto o(x)$ descends to a map $M\to N$ that induces
+the isomorphism of fundamental groups given by $h$. It is a
+homotopy equivalence, as $X,Y$ are contractible, so it is onto.
+Since $h$ is strict contact, $M$ and $N$ have equal volume. Hence
+$|\det do|=1$ almost everywhere, and everywhere by continuity.
+So $E=0$, and $do=D_x\mathcal H$ is a linear isometry for every
+$x$. The descended map is a local isometry of closed manifolds
+and a homotopy equivalence, so it is an isometry. It is smooth
+by the theorem of Myers and Steenrod.
+
+Now let $\sec_N<0$. We have seen that $K(o,p_s)s=0$ for almost
+all $s$, where $o=o(x)$. The matrix
+$K(o,y)$ is nonnegative, and its kernel is the line of
+$\log_oy$ if $y\ne o$. So $\log_op_s=m\,s$ with a number $m=m(s)$.
+On the line $t\mapsto\exp_o(ts)$ the gradient of $\Phi_{o,s}$ is
+the velocity of this line, by the Gauss lemma. Since $w_0(v_s)$
+is a positive multiple of the gradient at $p_s$, we get
+$h(v_s)=\psi_{m(s)}(s)$. Moreover
+$do=D_x\mathcal H=n\int|q_s|\,s\otimes v_s^\flat ds$ is a linear
+isometry. Taking the trace of $(do)^*D_x\mathcal H$ gives
+$n=n\int|q_s|\langle s,do(v_s)\rangle ds$ with $|q_s|\le1$, so
+$s=do(v_s)$ for almost all $s$. Hence $h(v)$ lies on the oriented
+geodesic of $do(v)$ for a dense set of $v\in S_xX$, and then for
+all $v$.
+Thus $h(v)=\psi_{b(v)}(do(v))$ with a continuous function $b$ on
+$SM$ that is invariant under the flow and odd. The flow of $N$
+is ergodic, and $h$ conjugates the flow of $M$ to it. So $b$ is
+constant, hence zero. This proves Theorem~\ref{diam:size}. \qed
+
+
+\appendix
+\section{Moving walls: an area-nonincreasing map for surfaces and hyperbolic spaces}\label{app:walls}
+
+In this appendix we prove Theorem~\ref{wall:main} and Corollary~\ref{wall:cor}. Unlike Otal's proof via Liouville currents and Gauss--Bonnet \cite{O}, Croke's integral geometry of angles \cite{C,CFF}, or the microlocal proof of \cite{GLP}, the construction defines an explicit map $o:M\to N$ with $|\det do|\le 1$ at every point. It shares the minimax and first-moment structure of Sections~\ref{sec:diam-heights}--\ref{sec:diam-centre}, replacing the logarithmic heights $\langle s,\log_o y\rangle$ (which require small fronts in variable curvature) by signed distances from totally geodesic walls $\Pi(o,s)=\exp_o(s^\perp)$ passing through and moving with $o$. Compare Burago and Ivanov \cite{BI10,BI} and Ruan \cite{Ruan} for projections with Jacobian at most one near flat and symmetric metrics; for hyperbolic $N$ the projection of \cite{BI} also applies for fronts of any size without a minimax. In variable curvature in dimension $n\ge 4$, the hypersurfaces $\exp_o(s^\perp)$ fail to be totally geodesic by Cartan's theorem, and $-\nabla_o H$ becomes a mean of $n\,s\otimes N_s$ with vectors $N_s$ not in general parallel to $s$ (see Remark~2 at the end of this appendix).
+
+
+\subsection*{Moving walls and minimax heights}
+
+\paragraph{Lifts.} Let $X,Y$ be the universal covers of $M,N$ and $\phi_t,\psi_t$ the geodesic flows. Neither manifold has conjugate points, for $M$ by Klingenberg \cite{K} and Ma\~n\'e \cite{Ma} if the flow is Anosov. So $X$ and $Y$ are contractible, and the fundamental groups have no
+torsion. We claim that $h$ lifts to a map $SX\to SY$. If $n\ge3$, then $SX$ and $SY$ are the universal covers of $SM$ and $SN$. Let $n=2$. Then $SX$ is the covering of $SM$ that belongs to the infinite cyclic group $F_M$ generated by the fibre, and the
+same holds for $N$. The group $h_*F_M$ is normal and cyclic in $\pi_1(SN)$. Its image in $\pi_1(N)$ is trivial, since the group of a closed surface of negative Euler characteristic has no nontrivial normal cyclic subgroup. So $h_*F_M\subset F_N$. If the
+two groups were different, then $\pi_1(M)=\pi_1(SM)/F_M$ would contain the nontrivial finite group $F_N/h_*F_M$. So they are equal, and $h$ lifts. In all cases $h$ induces an isomorphism $\pi_1(M)\to\pi_1(N)$. For a flat torus $N$ the claim is false, and this is why we exclude
+it.\footnote{Let $u(\theta)=(\cos\theta,\sin\theta)$ and let $\eta$ be a function with $\eta'=\frac2\pi\sin\theta\,(-\sin\theta,\cos\theta)$. Then $h(x,\theta)=(x+\eta(\theta),\theta)$ has all properties in the theorem on the unit bundle of $\mathbb R^2/\mathbb Z^2$, since
+$\eta(\theta+\pi)-\eta(\theta)=(-1,0)$. It maps the fibre to a loop which is not homotopic to a fibre.}
+
+We write $h$ also for the lift. It commutes with reversal, since the two sides differ by a deck transformation whose square is one. For $v\in S_xX$ let
+$(y_t(v),w_t(v))=\psi_th(v)$. As $h$ preserves the contact forms, the derivative of $y_t$ on $S_xX$ is orthogonal to $w_t$. We have $y_0(-v)=y_0(v)$ and $w_0(-v)=-w_0(v)$.
+
+\paragraph{Walls.}
+For $o\in Y$ and a unit vector $s\in T_oY$ let $\Pi(o,s)=\exp_o(s^\perp)$. This is a complete geodesic if $n=2$, and a totally geodesic
+hypersurface if the curvature is constant. Its unit normal field $\nu$ with $\nu(o)=s$ is parallel along $\Pi(o,s)$. Let
+$\Phi_{o,s}$ be the signed distance from $\Pi(o,s)$, positive on the side of $s$. It is smooth since $\sec_N\le0$, it vanishes at $o$, $|\nabla\Phi_{o,s}|=1$, and the
+integral curves of the gradient are the geodesics that meet $\Pi(o,s)$ at right angles.
+
+Let $q=\exp_o(\rho p)\in\Pi(o,s)$ with a unit vector $p\in s^\perp$ and $\rho\ge0$. Let $a,b$ be the solutions of
+$f''+kf=0$ along the geodesic from $o$ to $q$ with $a(0)=1$, $a'(0)=0$, $b(0)=0$, $b'(0)=1$, where $k\le0$ is the curvature of
+the plane of $\nu$ and the velocity. So $a\ge1$. Let $y=\exp_q(t\nu)$. Then $\Phi_{o,s}(y)=t$ (with $\nabla_s\Phi_{o,s}(y)=0$ for $\rho=0$) and
+\begin{equation}\label{eq:wall_1}
+\nabla_s\Phi_{o,s}(y)=b(\rho)\,p,\qquad \nabla_o\Phi_{o,s}(y)=-a(\rho)\,s ,
+\end{equation}
+where $s$ moves by parallel transport in the second formula. In fact, if $s$ or $o$ moves, then the wall moves near $q$ with a Jacobi field whose component along $\nu$ is
+$-b(\rho)\langle p,\dot s\rangle$ or $a(\rho)\langle\dot o,s\rangle$. The component along the wall does not matter.
+
+\paragraph{The lines of a front.}
+Let $v\in S_xX$ and let $g$ be the oriented geodesic of $h(v)$ in $Y$. There is exactly one unit vector $s\in T_oY$ such that $g$ meets $\Pi(o,s)$ at a right angle in the
+direction of $\nu$. In fact the point of intersection must be the point $q$ of $g$ nearest to $o$, and $s$ is the parallel transport of $\dot g$ from $q$ to $o$. So $s=s(v)$ is a $C^1$ map
+from $S_xX$ to $S_oY$, and it is $C^1$ also in $x$ and $o$. Let $t(v)$ be the time from $q$ to $h(v)$ on $g$. Then $t(v)=\Phi_{o,s(v)}(y_0(v))$.
+
+A direction $s\in S_oY$ may belong to several $v$. We select one of them by a minimax.
+
+\paragraph{Large spheres.}
+There is $T_0$ such that $y_T:S_xX\to Y$ is an immersion for all $x$ and $|T|\ge T_0$. In fact a vector $\xi$
+tangent to $S_xX$ grows at least linearly under $\phi_T$ as $T\to\pm\infty$, uniformly. This is clear if $\sec_M\le0$. If the flow is Anosov, then the stable and the unstable bundle meet the vertical bundle only in zero \cite{K,Eb}, and the growth is even exponential. So $|d\psi_Tdh\,\xi|\ge c|T||\xi|$ with $c>0$. Suppose that the Jacobi field $J$ of $dh\,\xi$ vanishes at $T$. Then
+$|J'(T)|\ge c|T||\xi|$ and $|J(0)|\ge|T||J'(T)|\ge cT^2|\xi|$ since $\sec_N\le0$. This is impossible for large $|T|$, since $|J(0)|\le\|dh\||\xi|$.
+
+Fix $x,o,s$. Put $\Phi=\Phi_{o,s}$ and $A=\max_vd(o,y_0(v))$, and let $T>\max(T_0,A)$. On the compact $C^1$ manifold
+\[
+   \mathcal Z_T=\{(v,e):v\in S_xX,\ e\in S_{y_T(v)}Y\}\quad\text{let}\quad G_T(v,e)=\Phi(\exp_{y_T(v)}(Te)),
+\]
+and let $c_T$ be the infimum of $\max G_T$ over the images of all continuous maps $S_xX\to\mathcal Z_T$ homotopic to $v\mapsto(v,-w_T(v))$. Parallel transport along the radii from $o$ identifies $\mathcal Z_T$ with $S_xX\times S_oY$, and $G_T$ is a $C^1$ function on this product that depends continuously on $T$ and $s$. By the usual deformation along a pseudogradient $c_T$ is a critical value of $G_T$.
+
+\emph{Bounds.} We have $G_T(v,-w_T(v))=\Phi(y_0(v))\le A$, so $c_T\le A$. For the lower bound we use that the direction from $o$ to $y_T(v)$ defines a map $S_xX\to S_oY$ of degree $\pm1$. Since $y_T(v)\ne o$ for $T>A$, the degree does not depend on $T$. For large $T$ the map
+is close to $w_T(v)$ in the frame that is parallel along the radii from $o$, and $v\mapsto w_T(v)$ has degree $\pm1$ because $\psi_Th$ is a homeomorphism of unit bundles over contractible spaces. So there is $u\in S_xX$ with
+$y_T(u)=\exp_o(rs)$ and $r\ge T-A$, hence $\Phi(y_T(u))=r$. The first component of a competing map has degree one, so this map meets the fibre of $\mathcal Z_T$ over $u$. As $\Phi$ is
+$1$-Lipschitz, $G_T\ge r-T\ge-A$ on this fibre. So $|c_T|\le A$.
+
+\emph{Critical points.} Let $(v,e)$ be a critical point with value $c_T$ and $y=\exp_{y_T(v)}(Te)$. Stationarity in $e$ makes
+$\nabla\Phi(y)$ parallel to the segment from $y_T(v)$ to $y$. Stationarity in $v$ then makes $e$ normal to the immersed sphere $y_T(S_xX)$, by the first variation of length. So $e=\pm w_T(v)$. Suppose that $e=w_T(v)$. Then $y=y_{2T}(v)$, the geodesic of
+$h(v)$ is a gradient line of $\Phi$, and $|\Phi(y_{2T}(v))|\ge2T-|\Phi(y_0(v))|\ge2T-A>A$, a contradiction. So $e=-w_T(v)$, $y=y_0(v)$ and $w_0(v)=\pm\nabla\Phi(y_0(v))$. If the sign is negative, replace $v$ by $-v$. We have found $v$ with
+\begin{equation}\label{eq:wall_2}
+c_T=\Phi(y_0(v))=t(v),\qquad s(v)=s .
+\end{equation}
+
+\emph{Independence of $T$.} Fix $x$ and $o$. By Sard's theorem for $C^1$ maps between manifolds of the same dimension almost every $s$ is a regular value of $v\mapsto s(v)$. For such $s$ the set of all $v$ with $s(v)=s$ is finite, so by \eqref{eq:wall_2}
+$c_T$ takes only finitely many values as $T$ varies. As $c_T$ is continuous in $T$, it is constant for large $T$. Since $c_T$ is continuous in $s$ too, this holds for all $s$. We call the value $c(x,o,s)$. It is invariant under the fundamental group. It is locally Lipschitz,
+since one $T$ serves all parameters near $(x,o,s)$ and $G_T$ is of class $C^1$ in them.
+
+\paragraph{Derivatives.}
+Let $s$ be a regular value. Then the finitely many solutions $v$ of $s(v)=s$ are $C^1$ functions of $(x,o,s)$ nearby. Along each of these branches
+\begin{equation}\label{eq:wall_3}
+\partial_xt=\langle v,\cdot\,\rangle,\qquad \nabla_st=b(\rho)\,p,\qquad \nabla_ot=-a(\rho)\,s ,
+\end{equation}
+where $q=\exp_o(\rho p)$ is the point where the geodesic of $h(v)$ meets $\Pi(o,s)$. In fact $v$ is a critical point of $\Phi_{o,s}\circ y_0$ on $S_xX$. So a change of $v$ inside $S_xX$ does not contribute, the last two formulas follow from \eqref{eq:wall_1}, and the first
+derivative is $\langle w_0,dy_0\rangle$, the contact form of $SY$ on $dh$, which is the contact form of $SX$.
+
+Let $v_1,v_2$ be two branches that have the same value $t$ on a set of $s$ of positive measure. At a point of density of this set they have the same gradient $b(\rho)p$. The function $b$ is increasing in $\rho$, so they have the same point $q$, the same geodesic and the same $t$. Hence
+$h(v_1)=h(v_2)$ and $v_1=v_2$ there. So for almost every $s$ the values of the different branches are different at $s$, and the
+continuous function $c$ is equal to $t(v_s)$ near $(x,o,s)$ for a single $C^1$ branch $v_s$.
+
+\subsection*{The centre map and proof of Theorem~\ref{wall:main}}
+
+Let $ds$ be the round probability measure on $S_oY$ and
+\[
+      H(x,o)=n\int c(x,o,s)\,s\,ds\in T_oY .
+\]
+By \eqref{eq:wall_3} and dominated convergence $H$ is of class $C^1$. Let $a_s=a(\rho)$ for the branch $v_s$. Since $n\int s\otimes s^\flat ds=I$,
+\begin{equation}\label{eq:wall_4}
+D_xH=n\int s\otimes v_s^\flat\,ds,\qquad -\nabla_oH=n\int a_s\,s\otimes s^\flat\,ds
+                      =I+n\int(a_s-1)\,s\otimes s^\flat\,ds .
+\end{equation}
+The sum of the singular values of $D_xH$ is at most $n$. So $|\det D_xH|\le1$, with equality only if $D_xH$ is a linear isometry. The second matrix is symmetric and at least $I$. So its determinant is at least one, with
+equality only if $a_s=1$ for almost all $s$.
+
+\paragraph{There is exactly one zero.}
+Fix $x$. Let $P_x=\{y_0(v)\}$ be the set of feet, $\Delta$ its diameter, $y_*\in P_x$, and write $y_*=\exp_o(l\theta)$ with $|\theta|=1$. If
+$\langle s,\theta\rangle>0$, then $r\mapsto\Phi_{o,s}(\exp_o(r\theta))$ is convex for $r\ge0$, because the distance from a totally geodesic subspace is convex, and it has the derivative $\langle s,\theta\rangle$ at $0$. So $\Phi_{o,s}(y_*)\ge l\langle s,\theta\rangle$. By symmetry
+$\Phi_{o,s}(y_*)\langle s,\theta\rangle\ge l\langle s,\theta\rangle^2$ for all $s$. By \eqref{eq:wall_2}
+$c(x,o,s)$ is the value of $\Phi_{o,s}$ at a point of $P_x$, so $|c(x,o,s)-\Phi_{o,s}(y_*)|\le\Delta$. Hence $\langle H(x,o),\theta\rangle\ge l-n\Delta$. So the vector field $-H(x,\cdot)$ points outward on large spheres around $y_*$, and the sum of the indices of
+its zeros is one. By \eqref{eq:wall_4} every zero is nondegenerate of index one. So there is
+exactly one zero $o(x)$.
+
+\paragraph{End of the proof.}
+The map $x\mapsto o(x)$ is equivariant and of class $C^1$, and $do=(-\nabla_oH)^{-1}D_xH$. So $|\det do|\le1$. It descends to a map $M\to N$ that induces the isomorphism of $h$. This is a homotopy equivalence, as $X$ and $Y$ are contractible, hence onto. Let $\alpha$ be the contact form. Since $d(h^*\alpha)=h^*d\alpha$ holds weakly for the $C^1$ map $h$, it preserves $d\alpha$ too and hence the
+contact volume. So $\operatorname{vol}M=\operatorname{vol}N$. Therefore $|\det do|=1$ everywhere, $-\nabla_oH=I$, and $do=D_xH$ is a linear isometry at every point. A local isometry of closed manifolds that is a homotopy equivalence is an isometry, smooth by the theorem of Myers and Steenrod.
+
+Let $\sec_N<0$. We have $a_s=1$ and hence $\rho=0$ for almost all $s$. So the geodesic of $h(v_s)$ passes through $o(x)$ in the direction $s$, and $\nabla_sc=0$ by \eqref{eq:wall_3}. So $c$ does not depend on $s$ (it may depend on $x$ until the last step). The trace of
+$(do)^*D_xH$ is $n$, that is, $\int\langle do(v_s),s\rangle ds=1$. So $do(v_s)=s$ for almost all $s$, and $h(v)=\psi_c(do(v))$ for all $v\in S_xX$ by continuity. As $h$ and $do$ commute with reversal and $\psi_t$ has no periodic orbits in $SY$, $c=0$. \qed
+
+
+\paragraph{Proof of Corollary~\ref{wall:cor}.}
+Equal marked length spectra produce a time-preserving conjugacy of the geodesic flows \cite{Ha92}. It is a $C^1$ contact diffeomorphism by Feldman and Ornstein \cite{FO} for surfaces, and by \cite[Theorem~1.2]{D} in higher dimensions (see also \cite{Ha93,GRH} when the Anosov splitting is $C^1$). Shifting by a constant time so that it commutes with reversal (applying the reversal twice gives a constant shift $\psi_b h$ since the flow has a dense orbit, so shifting by $b/2$ yields commutation), Theorem~\ref{wall:main} produces an isometry in the class of the marking. \qed
+
+\paragraph{Remarks.}
+1. The curvature of $M$ enters only through the linear growth of the vectors tangent to the spheres $S_xX$ under the flow and through the contractibility of $X$.
+
+2. Let $n\ge3$ and let $N$ be any closed manifold with $\sec_N\le0$. Take the signed distance from $\exp_o(s^\perp)$, as long as it is smooth at the front. Let $q$ be the point where the geodesic of $h(v)$ meets this hypersurface at a right angle. The last formula of \eqref{eq:wall_3} becomes $\nabla_ot=-N_s$ with
+\[
+   N_s=\frac{(I+E(o,q))\,s}{|L_q^*s|},\qquad E(o,q)=\operatorname{Hess}_o\tfrac12d(\cdot,q)^2-I\ge0,\quad L_q=d(\log_o)_q .
+\]
+This is parallel to $s$ exactly if $s$ is an eigenvector of $E(o,q)$. Constant curvature of any size does not turn $N_s$ away from $s$. Only differences between the curvatures of planes that contain the velocity of the segment $oq$ do.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{BBCG} L.~Bessi\`eres, G.~Besson, G.~Courtois, and S.~Gallot, \emph{Differentiable rigidity under Ricci curvature lower bound}, Duke Math. J. \textbf{161} (2012), 29--67, \href{https://arxiv.org/abs/0805.3845}{arXiv:0805.3845}
+\bibitem{BCG1} G.~Besson, G.~Courtois, and S.~Gallot, \emph{Entropies et rigidit\'es des espaces localement sym\'etriques de courbure strictement n\'egative}, Geom. Funct. Anal. \textbf{5} (1995), 731--799.
+\bibitem{BCG2} G.~Besson, G.~Courtois, and S.~Gallot, \emph{Minimal entropy and Mostow's rigidity theorems}, Ergodic Theory Dynam. Systems \textbf{16} (1996), 623--649.
+\bibitem{Bis} K.~Biswas, \emph{Quasi-metric antipodal spaces and maximal Gromov hyperbolic spaces}, \href{https://arxiv.org/abs/2109.03725}{arXiv:2109.03725}
+\bibitem{BI10} D.~Burago and S.~Ivanov, \emph{Boundary rigidity and filling volume minimality of metrics close to a flat one}, Ann. of Math. (2) \textbf{171} (2010), 1183--1211.
+\bibitem{BI} D.~Burago and S.~Ivanov, \emph{Area minimizers and boundary rigidity of almost hyperbolic metrics}, Duke Math. J. \textbf{162} (2013), 1205--1248, \href{https://arxiv.org/abs/1011.1570}{arXiv:1011.1570}
+\bibitem{BK} K.~Burns and A.~Katok, \emph{Manifolds with nonpositive curvature}, Ergodic Theory Dynam. Systems \textbf{5} (1985), 307--317.
+\bibitem{Butt} K.~Butt, \emph{Quantitative marked length spectrum rigidity}, Geom. Topol. \textbf{29} (2025), 3995--4054, \href{https://arxiv.org/abs/2203.12128}{arXiv:2203.12128}
+\bibitem{CeL} M.~Ceki\'c and T.~Lefeuvre, \emph{Generic injectivity of the X-ray transform}, \href{https://arxiv.org/abs/2107.05119}{arXiv:2107.05119}
+\bibitem{Co} M.~Coornaert, \emph{Mesures de Patterson--Sullivan sur le bord d'un espace hyperbolique au sens de Gromov}, Pacific J. Math. \textbf{159} (1993), 241--270.
+\bibitem{CoS} M.~Cossarini and S.~Sabourau, \emph{Marked length spectrum and area of surfaces with Anosov geodesic flow}, \href{https://arxiv.org/abs/2610.32489}{arXiv:2610.32489}
+\bibitem{C} C.~B.~Croke, \emph{Rigidity for surfaces of nonpositive curvature}, Comment. Math. Helv. \textbf{65} (1990), 150--169.
+\bibitem{CDa} C.~B.~Croke and N.~S.~Dairbekov, \emph{Lengths and volumes in Riemannian manifolds}, Duke Math. J. \textbf{125} (2004), 1--14.
+\bibitem{CDS} C.~B.~Croke, N.~S.~Dairbekov, and V.~A.~Sharafutdinov, \emph{Local boundary rigidity of a compact Riemannian manifold with curvature bounded above}, Trans. Amer. Math. Soc. \textbf{352} (2000), 3937--3956.
+\bibitem{CFF} C.~Croke, A.~Fathi, and J.~Feldman, \emph{The marked length-spectrum of a surface of nonpositive curvature}, Topology \textbf{31} (1992), 847--855.
+\bibitem{CK} C.~B.~Croke and M.~G.~Katz, \emph{Universal volume bounds in Riemannian manifolds}, Surv. Differ. Geom. \textbf{8} (2003), 109--137, \href{https://arxiv.org/abs/math/0302248}{arXiv:math/0302248}
+\bibitem{D} I.~D'Ambrosio, \emph{A solution to the Burns-Katok conjecture in dimension three}, \href{https://hexagonmath.org/pdf/2612.08108v2}{Hexagon 2612.08108v2}
+\bibitem{DA} I.~D'Ambrosio, \emph{Marked length spectrum rigidity holds outside a set of infinite codimension}, \href{https://zenodo.org/records/25591651}{Zenodo 25591651}
+\bibitem{Dr} A.~W.~M.~Dress, \emph{Trees, tight extensions of metric spaces, and the cohomological dimension of certain groups: a note on combinatorial properties of metric spaces}, Adv. Math. \textbf{53} (1984), 321--402.
+\bibitem{Eb} P.~Eberlein, \emph{When is a geodesic flow of Anosov type? I}, J. Differential Geom. \textbf{8} (1973), 437--463.
+\bibitem{FO} J.~Feldman and D.~Ornstein, \emph{Semi-rigidity of horocycle flows over compact surfaces of variable negative curvature}, Ergodic Theory Dynam. Systems \textbf{7} (1987), 49--72.
+\bibitem{GoelE} D.~Goel, \emph{Marked geodesic lengths determine a negatively curved metric up to finitely many choices, given curvature bounds}, 2026, \href{https://doi.org/10.5281/zenodo.25810738}{doi:10.5281/zenodo.25810738}
+\bibitem{GoelBL} D.~Goel, \emph{Burns--Katok (1985) conjecture holds under global $1/5$-pinching in dimensions $4$--$7$}, 2026, \href{https://doi.org/10.5281/zenodo.25821088}{doi:10.5281/zenodo.25821088}
+\bibitem{GRH} A.~Gogolev and F.~Rodriguez Hertz, \emph{Smooth rigidity for higher dimensional contact Anosov flows}, Ukrainian Math. J. \textbf{75} (2024), 1361--1370, \href{https://arxiv.org/abs/2206.06449}{arXiv:2206.06449}
+\bibitem{Gr} M.~Gromov, \emph{Manifolds of negative curvature}, J. Differential Geom. \textbf{13} (1978), 223--230.
+\bibitem{GT} M.~Gromov and W.~Thurston, \emph{Pinching constants for hyperbolic manifolds}, Invent. Math. \textbf{89} (1987), 1--12.
+\bibitem{GKL} C.~Guillarmou, G.~Knieper, and T.~Lefeuvre, \emph{Geodesic stretch, pressure metric and marked length spectrum rigidity}, Ergodic Theory Dynam. Systems \textbf{42} (2022), 974--1022, \href{https://arxiv.org/abs/1909.08666}{arXiv:1909.08666}
+\bibitem{GL} C.~Guillarmou and T.~Lefeuvre, \emph{The marked length spectrum of Anosov manifolds}, Ann. of Math. (2) \textbf{190} (2019), 321--344, \href{https://arxiv.org/abs/1806.04218}{arXiv:1806.04218}
+\bibitem{GLP} C.~Guillarmou, T.~Lefeuvre, and G.~P.~Paternain, \emph{Marked length spectrum rigidity for Anosov surfaces}, Duke Math. J. \textbf{174} (2025), 131--157, \href{https://arxiv.org/abs/2303.12007}{arXiv:2303.12007}
+\bibitem{Ha92} U.~Hamenst\"adt, \emph{Time-preserving conjugacies of geodesic flows}, Ergodic Theory Dynam. Systems \textbf{12} (1992), 67--74.
+\bibitem{Ha93} U.~Hamenst\"adt, \emph{Regularity of time-preserving conjugacies for contact Anosov flows with $C^1$-Anosov splitting}, Ergodic Theory Dynam. Systems \textbf{13} (1993), 65--72.
+\bibitem{Ha} U.~Hamenst\"adt, \emph{Cocycles, symplectic structures and intersection}, Geom. Funct. Anal. \textbf{9} (1999), 90--140.
+\bibitem{I} J.~R.~Isbell, \emph{Six theorems about injective metric spaces}, Comment. Math. Helv. \textbf{39} (1964), 65--76.
+\bibitem{Iv11} S.~Ivanov, \emph{Filling minimality of Finslerian 2-discs}, Proc. Steklov Inst. Math. \textbf{273} (2011), 176--190, \href{https://arxiv.org/abs/0910.2257}{arXiv:0910.2257}
+\bibitem{Iv13} S.~Ivanov, \emph{Local monotonicity of Riemannian and Finsler volume with respect to boundary distances}, Geom. Dedicata \textbf{164} (2013), 83--96, \href{https://arxiv.org/abs/1109.4091}{arXiv:1109.4091}
+\bibitem{K} W.~Klingenberg, \emph{Riemannian manifolds with geodesic flow of Anosov type}, Ann. of Math. (2) \textbf{99} (1974), 1--13.
+\bibitem{La} U.~Lang, \emph{Injective hulls of certain discrete metric spaces and groups}, J. Topol. Anal. \textbf{5} (2013), 297--331, \href{https://arxiv.org/abs/1107.5971}{arXiv:1107.5971}
+\bibitem{Ma} R.~Ma\~n\'e, \emph{On a theorem of Klingenberg}, in: \emph{Dynamical Systems and Bifurcation Theory} (Rio de Janeiro, 1985), Pitman Res. Notes Math. Ser. \textbf{160} (1987), 319--345.
+\bibitem{Min} B.~Minemyer, \emph{K\"ahler manifolds with an almost $1/4$-pinched metric}, \href{https://arxiv.org/abs/2307.15550}{arXiv:2307.15550}
+\bibitem{O} J.-P.~Otal, \emph{Le spectre marqu\'e des longueurs des surfaces \`a courbure n\'egative}, Ann. of Math. (2) \textbf{131} (1990), 151--162.
+\bibitem{Pe} S.~Peters, \emph{Convergence of Riemannian manifolds}, Compositio Math. \textbf{62} (1987), 3--16.
+\bibitem{Ruan} Y.~Ruan, \emph{Filling volume minimality and boundary rigidity of metrics close to a negatively curved symmetric metric}, \href{https://arxiv.org/abs/2201.09175}{arXiv:2201.09175}
+\bibitem{RuanC} Y.~Ruan, \emph{The Cayley hyperbolic space and volume entropy rigidity}, \href{https://arxiv.org/abs/2203.14418}{arXiv:2203.14418}
+\bibitem{Song} A.~Song, \emph{Entropy and stability of hyperbolic manifolds}, \href{https://arxiv.org/abs/2302.07422}{arXiv:2302.07422}
+\bibitem{ST} M.~Stover and D.~Toledo, \emph{Residual finiteness for central extensions of lattices in $\mathrm{PU}(n,1)$ and negatively curved projective varieties}, \href{https://arxiv.org/abs/2108.12404}{arXiv:2108.12404}
+\bibitem{Ta} M.~Taylor, \emph{Existence and regularity of isometries}, Trans. Amer. Math. Soc. \textbf{358} (2006), 2415--2423.
+\bibitem{WPI} P.~Wu and Q.~Peng, \emph{Marked lengths and a one-sided curvature interval}, 2026, \href{https://zenodo.org/records/25646689}{Zenodo 25646689}
+\bibitem{WPB} P.~Wu and Q.~Peng, \emph{Marked length spectrum rigidity under a curvature condition on balls}, 2026, \href{https://zenodo.org/records/25646810}{Zenodo 25646810}
+\bibitem{WPS} P.~Wu and Q.~Peng, \emph{Smooth conjugacy of contact Anosov flows and volume from marked lengths}, 2026, \href{https://zenodo.org/records/25645687}{Zenodo 25645687}
+\end{thebibliography}
+
+\end{document}
